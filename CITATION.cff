@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these search results or this code, please cite it as below."
+title: "Cold neighbours hiding in the Galactic plane: a CatWISE search for nearby brown dwarfs with time-reversed controls"
+type: dataset
+authors:
+  - family-names: Walton
+    given-names: Craig
+    orcid: "https://orcid.org/0000-0003-2659-644X"
+version: "0.1.0"
+date-released: "2026-12-17"
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/dawnstrata/cold-neighbours-search"
+abstract: >-
+  A streamed CatWISE2020 search of the Galactic plane (|b| < 10 deg, 9,900 deg^2) for nearby cold brown dwarfs.
+  Apparent fast red movers are confirmed against AllWISE at the back-propagated position, with the identical test at
+  the time-reversed position as a false-alarm control. 30 movers confirmed (3 expected by chance); 12/16 targeted known
+  T/Y dwarfs recovered blind; 8 confirmed movers not in SIMBAD are listed as candidates.
+keywords: [brown dwarfs, T dwarfs, Y dwarfs, solar neighbourhood, CatWISE, proper motions, Galactic plane, null results]

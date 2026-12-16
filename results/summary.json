@@ -1,0 +1,19 @@
+{
+ "tiles_done": 184,
+ "tiles_total": 184,
+ "area_deg2": 9884.0,
+ "n_quality": 71470,
+ "n_confirmed": 30,
+ "n_control": 3,
+ "n_new": 8,
+ "n_new_control": 2,
+ "known_TY_in_footprint": 44,
+ "known_recovery_by_stage": {
+  "confirmed": 13,
+  "failed cuts": 21,
+  "no CatWISE match": 9,
+  "passed cuts, no AllWISE confirmation": 1
+ },
+ "known_target_population": 16,
+ "known_target_confirmed": 12
+}
