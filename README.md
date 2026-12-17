@@ -8,7 +8,7 @@ measure blind recovery. Null and negative results are reported as results.
 
 ![summary](results/summary.png)
 
-**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: one very cold brown-dwarf candidate, **CWISE J204928.79−443146.9** (T8–Y0 colours, ~20 pc), plus six plausible new T dwarfs, all confirmed at three epochs. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
+**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: six plausible new T dwarfs at 30–50 pc, each confirmed at three epochs. The very red mover CWISE J204928.79−443146.9, briefly reported here as a new candidate, turned out to be a known T7 (Tinney et al. 2018); see the correction below. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
 [`results/summary.json`](results/summary.json).
 
 - **Area:** the whole band |b| < 10°, **7,160 deg²**, streamed as 184 HEALPix tiles (nside 8; 9,900 deg² including the parts of edge tiles outside the band). 301,297 CatWISE rows passed
@@ -116,13 +116,24 @@ the method. It is also a chance to find what earlier searches missed.
 | confirmed movers that are known UCDs | 20 | 307 |
 | not in SIMBAD | 8 | 65 (control: 13) |
 | ... and not in 27 BD/high-PM discovery tables | 8 | **31** |
+| ... and not in the UltracoolSheet | 8 | **30** |
 
 Of the 65 confirmed movers not in SIMBAD, **34 are already published**. Most are in the 2025 *A&A* 695, A195 list of
 new high-proper-motion objects, Backyard Worlds (*AJ* 168, 211) or the DES L/T lists. SIMBAD alone badly
 overstates novelty at high latitude. The 31 left are mostly W1−W2 = 1.0–1.6 (early/mid T or late L, if real), at
 the rate the control predicts for chance confirmations.
 
-**One exception stands out: CWISE J204928.79−443146.9.**
+**Correction (2026-12-17): CWISE J204928.79−443146.9 is *not* new.** For a few hours this README presented it as
+the search's best new candidate. A cross-match with the **UltracoolSheet** (Best, Dupuy, Liu et al., v2, Zenodo
+15802304) shows it is the known dwarf **WISEA J204928.59−443143.9**. It was discovered by **Tinney et al. (2018, ApJS
+236, 28)** in a WISE methane-imaging survey and typed **T7.3** (methane-colour type), at a photometric distance of
+25 ± 4 pc. SIMBAD does not list it, and the Tinney et al. table was not among the 27 discovery tables checked, so
+every novelty test missed it. It is therefore a **blind recovery of a known late-T dwarf**. The measurements below
+stay as a worked example of the vetting chain: every independent test gave the right answer about what the object
+*is*; only the novelty check was incomplete. The UltracoolSheet is now part of the novelty check
+(`src/ucs_check.py`). None of the other uncatalogued movers is in it.
+
+<details><summary>Measurements of J2049−4431 (recovered known T7)</summary>
 
 | | value |
 |---|---|
@@ -135,14 +146,16 @@ the rate the control predicts for chance confirmations.
 | NEOWISE single exposures (independent check) | 20 detections (W2 S/N ≥ 3), 2014.8–2023.8, extending 5 yr past the CatWISE baseline: μα* = **+0.48 ± 0.09**, μδ = **−0.57 ± 0.09** ″/yr, agreeing with CatWISE and > 7σ from zero (`followup/`) |
 | Legacy Surveys DR9 (DECam, 2013–2017) | **point source at 1.5″, offset exactly along the WISE motion vector** (+0.92″, −1.22″, as expected ~2 yr after 2015.9). **z_AB = 22.79 (S/N 12); r > 25.0 and g > 25.3 (5σ)**, so r − z > 2.2: an optical dropout, as for a very late T/Y dwarf and not an AGN (`followup/`) |
 | 2MASS, Gaia DR3, Pan-STARRS on the track | nothing, as expected for a Y/late-T dwarf |
-| SIMBAD, 27 BD/high-PM tables, web search | nothing found |
+| SIMBAD, 27 BD/high-PM tables, web search | nothing found; **but it is in the UltracoolSheet (Tinney et al. 2018, T7.3)** |
 
 W1−W2 ≈ 2.8–3.4 is the colour of the very latest T dwarfs and the Y dwarfs (≲ 500 K). The time-reversed control never gets
 above W1−W2 = 2.2 at high latitude, and its two reddest hits are in Taurus and Perseus, i.e. young stellar
-objects. This is the most promising object in the whole search. z − W2 ≈ 7.5 (AB−Vega) and the optical dropout fit a
-spectral type of about T8–Y0; known dwarfs with this CatWISE colour are mostly T8–T9. It is still a **candidate**: it needs deep J/H imaging (VHS is too shallow) or a
-near-IR spectrum, and a parallax. VizieR also lists it in the Assef et al. (2018) R90 WISE AGN candidate catalogue.
+objects. z − W2 ≈ 7.5 (AB−Vega) and the optical dropout fit a
+spectral type of about T8–Y0; known dwarfs with this CatWISE colour are mostly T8–T9. The published methane-imaging
+type is T7.3; the redder WISE colour may point to a slightly later type, which a near-IR spectrum would settle. VizieR also lists it in the Assef et al. (2018) R90 WISE AGN candidate catalogue.
 That catalogue is selected on WISE colour alone, so it says nothing against a brown dwarf.
+
+</details>
 
 Other red, uncatalogued movers (W1−W2 > 1.8): J021322.97+383204.1 (2.23, but Pan-STARRS has an object on its
 *time-reversed* track: suspicious) and J162606.52−231126.9 (1.90, in ρ Oph, so probably a YSO). Full list:
@@ -167,7 +180,7 @@ fail have fitted motions consistent with CatWISE, but at < 3σ. So the test is ~
 
 | CatWISE source | W2 | W1−W2 (CatWISE / AllWISE) | μ (″/yr) | d_phot (pc) | PS1 on track | note |
 |---|---|---|---|---|---|---|
-| **J204928.79−443146.9** | 15.33 | **3.42 / > 3.3** | 0.71 | ~20 | — | T8–Y0 colours, see above |
+| J204928.79−443146.9 | 15.33 | 3.42 / > 3.3 | 0.71 | ~20 | — | **known**: WISEA J204928.59−443143.9, T7.3 (Tinney et al. 2018); see the correction above |
 | J092328.77−195927.1 | 14.80 | 1.38 / 1.39 | 0.24 | 31 | z 20.9, y 19.3 | z−y ≈ 1.6; Legacy Surveys: z-only point source (z_AB 20.1, no g/r): **T-dwarf dropout** |
 | J143327.65+092806.9 | 14.84 | 1.11 / 1.14 | 0.22 | 37 | z 21.0, y 19.4 | z−y ≈ 1.6; Legacy Surveys: z-only point source (z_AB 20.1, no g/r): **T-dwarf dropout** |
 | J201201.07−062036.6 | 15.23 | 1.37 / 1.66 | 0.29 | 38 | y 20.1 only | |
@@ -176,9 +189,9 @@ fail have fitted motions consistent with CatWISE, but at < 3σ. So the test is ~
 | J171615.68+340159.2 | 15.54 | 1.09 / 1.09 | 0.27 | 51 | z 21.6, y 19.6 | Legacy Surveys: z-only (z_AB 20.5), but fitted as extended |
 | J234430.82−173143.8 | 14.81 | 1.20 / 1.27 | 0.20 | 34 | grizy all detected | **doubtful**: a Gaia star (G = 19.6, ϖ = 0.6 mas, μ = 9 mas/yr) sits 1″ away; probably a blend |
 
-So the high-latitude search ends with **one very cold (T8–Y0) candidate and six plausible new T dwarfs at 30–50 pc** (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
+So the high-latitude search ends with **six plausible new T dwarfs at 30–50 pc** (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
 each confirmed at three independent epochs (AllWISE 2010, CatWISE 2015.9, NEOWISE 2014–2024) and absent from
-SIMBAD and 27 discovery tables. **The 8 plane candidates are not confirmed by NEOWISE.** The fast ones (J2046+3013,
+SIMBAD, 27 discovery tables and the UltracoolSheet. **The 8 plane candidates are not confirmed by NEOWISE.** The fast ones (J2046+3013,
 J0455+5140) resolve to stationary sources, so the plane list should be treated as probable blends. In crowded fields
 the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "unconfirmed", not "refuted".
 
@@ -215,7 +228,7 @@ WISE J1639−6847 and a T7.5 whose CatWISE motion has the wrong sign. One known 
      such as the Cas A light echoes and Cygnus X.
 
    All rules are applied identically to the forward and the reversed position.
-4. **Novelty** ([`src/novelty.py`](src/novelty.py)): SIMBAD by table upload.
+4. **Novelty** ([`src/novelty.py`](src/novelty.py), [`src/bd_lists.py`](src/bd_lists.py), [`src/ucs_check.py`](src/ucs_check.py)): SIMBAD by table upload, then 27 VizieR discovery tables, then the UltracoolSheet.
 5. **Extra epochs** ([`src/ps1_track.py`](src/ps1_track.py), [`src/track_check.py`](src/track_check.py)):
    Pan-STARRS1, 2MASS and Gaia DR3, each on the forward track and on the time-reversed track.
 6. **Blind recovery** ([`src/known.py`](src/known.py), [`src/analyze.py`](src/analyze.py)): 1,386 SIMBAD L5–Y
@@ -231,6 +244,7 @@ WISE J1639−6847 and a T7.5 whose CatWISE motion has the wrong sign. One known 
   blind recovery from 5/16 to 12/16.
 - **Colour consistency between epochs** kills diffraction spikes. **W2−W3** kills dusty wanderers. **Mover
   clustering** kills light echoes.
+- **Check the UltracoolSheet before calling anything new.** SIMBAD and VizieR both missed a published T7 (Tinney et al. 2018) that this search briefly reported as a new candidate.
 - **SIMBAD stores recent discoveries at later epochs.** Search at both the current and the back-propagated
   position.
 - **The selected population misses known T dwarfs that are blended, saturated, or moving < 0.3″/yr** (21 of 44 in
@@ -252,8 +266,7 @@ The SIMBAD query that makes `data/simbad_ucd.csv`, run on the `basic` table:
 
 ## Next steps
 
-- **Follow up CWISE J204928.79−443146.9**: unWISE blink, deep near-IR imaging, parallax.
-- Check the remaining 31 high-latitude movers against the UltracoolSheet.
+- Follow up the six T-dwarf candidates: near-IR photometry and spectra.
 - Image the candidates at the unWISE time-resolved epochs (WiseView-style blinks).
 - Use VVV/VIRAC2 (|b| < 2° in the bulge and southern disc) and UKIDSS GPS for 2–3 more epochs and colours.
 
