@@ -219,8 +219,9 @@ the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "uncon
   are the weakest.
 - **Wide companions:** Gaia DR3 out to 1° finds nothing within 10⁴ au (`six_wide_companions.csv`).
 - **Literature:** a web search finds nothing for any of the five.
-- **All-VizieR cone search:** complete for J0923−1959 only, which returns only generic surveys. The other four are
-  still pending, because the CfA mirror was timing out.
+- **All-VizieR cone search:** J0923−1959 returns only generic surveys, and the other four are running. This check is
+  **weak**: the known T7 J2049−4431, run as a control, also returns no brown-dwarf catalogue, because its discovery
+  table is not in VizieR at that position. Novelty rests on the UltracoolSheet and the 2026 discovery tables above.
 
 A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure. It is not
 submitted, and the objects are candidates until spectroscopy.

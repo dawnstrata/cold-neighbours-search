@@ -94,8 +94,9 @@ As of 2026-12-17, none of the five is in:
 - the SPHEREx T/Y tables of Cepeda-Arroita & Rebolo (2026).
 
 The SPHEREx search requires W1−W2 ≥ 1.5, which all five fall below. A web search under the full and short
-designations found nothing. The all-VizieR cone search (5″) returns only generic surveys for J0923−1959; for the
-other four it is still incomplete, because the VizieR mirror was timing out.
+designations found nothing. The all-VizieR cone search (5″) returns only generic surveys for J0923−1959. It is weak evidence, however: run on
+the known T7 J2049−4431 as a control, it also returns no brown-dwarf catalogue. Before submission, a final manual
+check of recent arXiv listings and the SIMPLE archive is still needed.
 
 ### Figure 1
 
