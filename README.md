@@ -128,7 +128,7 @@ the rate the control predicts for chance confirmations.
 |---|---|
 | position (CatWISE, epoch 2015.9) | 312.36991, −44.52963 (l = 356.1°, b = −39.2°) |
 | W2 | 15.33 ± 0.03 |
-| W1−W2 | **3.42** (CatWISE; W1 S/N 4.6) and **> 3.3** (AllWISE, W1 an upper limit) |
+| W1−W2 | **3.42** (CatWISE; W1 S/N 4.6), **> 3.3** (AllWISE, W1 an upper limit), **2.76** (Legacy Surveys forced unWISE photometry, W1 S/N 7). The range 2.8–3.4 spans T9 to Y |
 | motion | 0.71″/yr (μα* = +396, μδ = −593 mas/yr; σ ≈ 50 mas/yr), χ² of fit ≈ 0.7 / 0.05 |
 | AllWISE 2010 counterpart | J204928.59−443143.9, **0.15″** from the back-propagated position (tolerance 1.26″) |
 | colour-predicted distance | ~17 pc (the relation is extrapolated at this colour, so treat as ~10–25 pc); v_tan ≈ 60 km/s |
@@ -137,7 +137,7 @@ the rate the control predicts for chance confirmations.
 | 2MASS, Gaia DR3, Pan-STARRS on the track | nothing, as expected for a Y/late-T dwarf |
 | SIMBAD, 27 BD/high-PM tables, web search | nothing found |
 
-W1−W2 ≥ 3 is the colour of Y dwarfs and the very latest T dwarfs (≲ 450 K). The time-reversed control never gets
+W1−W2 ≈ 2.8–3.4 is the colour of the very latest T dwarfs and the Y dwarfs (≲ 500 K). The time-reversed control never gets
 above W1−W2 = 2.2 at high latitude, and its two reddest hits are in Taurus and Perseus, i.e. young stellar
 objects. This is the most promising object in the whole search. z − W2 ≈ 7.5 (AB−Vega) and the optical dropout fit a
 spectral type around T9–Y0. It is still a **candidate**: it needs deep J/H imaging (VHS is too shallow) or a
