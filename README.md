@@ -195,6 +195,25 @@ SIMBAD, 27 discovery tables and the UltracoolSheet. **The 8 plane candidates are
 J0455+5140) resolve to stationary sources, so the plane list should be treated as probable blends. In crowded fields
 the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "unconfirmed", not "refuted".
 
+**Vetting the six T-dwarf candidates (2026-12-17; `results/highlat/followup/`).**
+- **UltracoolSheet v2.0:** none of the six is listed (`ucs_check.csv`).
+- **VHS (ESO catalogue facility):**
+  - J0923−1959, J2012−0620 and J1937−5514 are detected within 0.4″ of their motion-propagated positions, with J =
+    17.05, 17.87 and 17.10 (`six_vhs.csv`).
+  - The known T7 J2049−4431 was run as a check and gives J−W2 = 3.0, as expected.
+  - J0923−1959 has J−Ks = −0.09, a mid-T colour.
+  - J2012−0620 is classed as extended, with J−Ks = 0.70, so it may be a blend.
+  - J1433, J1047 and J1716 lie outside VHS. The northern UKIDSS/UHS catalogues could not be queried (the VizieR mirror
+    returned nothing, even for 2′ cones, and NOIRLab Data Lab was down).
+- **Photometric types and distances:** from W1−W2 and J−Ks, calibrated on UltracoolSheet field dwarfs, the types are
+  T3–T5 at 27–53 pc. J0923−1959 is the nearest, at about 27 pc (T5).
+- **Wide companions:** Gaia DR3 out to 1° finds nothing within 10⁴ au (`six_wide_companions.csv`).
+- **Literature:** a web search finds nothing for any of the six.
+- **All-VizieR cone search:** complete for J0923−1959 only, which returns only generic surveys. The other five are pending, because the CfA mirror was timing out.
+
+A draft Research Note is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure. It is not
+submitted, and the objects are candidates until spectroscopy.
+
 **Companion scan (`results/highlat/cpm_scan_highlat.csv`).** 24 forward pairs and **0** time-reversed pairs. Every
 forward pair is a known benchmark: Ross 458C, GJ 570D, Wolf 940B, Wolf 1130B, G 204-39B, LP 738-14B, HD 126053B,
 BD+06 2986B, G 48-43B, L 122-88B and others. The rest are self-matches or artefacts around 40 Eri and Groombridge
