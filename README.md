@@ -8,7 +8,7 @@ measure blind recovery. Null and negative results are reported as results.
 
 ![summary](results/summary.png)
 
-**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: one strong Y-dwarf candidate, **CWISE J204928.79−443146.9** (W1−W2 = 3.4, ~17 pc), plus six plausible new T dwarfs, all confirmed at three epochs. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
+**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: one very cold brown-dwarf candidate, **CWISE J204928.79−443146.9** (T8–Y0 colours, ~20 pc), plus six plausible new T dwarfs, all confirmed at three epochs. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
 [`results/summary.json`](results/summary.json).
 
 - **Area:** the whole band |b| < 10°, **7,160 deg²**, streamed as 184 HEALPix tiles (nside 8; 9,900 deg² including the parts of edge tiles outside the band). 301,297 CatWISE rows passed
@@ -131,7 +131,7 @@ the rate the control predicts for chance confirmations.
 | W1−W2 | **3.42** (CatWISE; W1 S/N 4.6), **> 3.3** (AllWISE, W1 an upper limit), **2.76** (Legacy Surveys forced unWISE photometry, W1 S/N 7). The range 2.8–3.4 spans T9 to Y |
 | motion | 0.71″/yr (μα* = +396, μδ = −593 mas/yr; σ ≈ 50 mas/yr), χ² of fit ≈ 0.7 / 0.05 |
 | AllWISE 2010 counterpart | J204928.59−443143.9, **0.15″** from the back-propagated position (tolerance 1.26″) |
-| colour-predicted distance | ~17 pc (the relation is extrapolated at this colour, so treat as ~10–25 pc); v_tan ≈ 60 km/s |
+| distance | **~20 pc (16–27 pc, 1σ)** from the M_W2 of the 82 parallax-measured dwarfs with CatWISE W1−W2 = 2.7–3.5 (mostly T8–T9, some Y0–Y1); v_tan ≈ 65 km/s |
 | NEOWISE single exposures (independent check) | 20 detections (W2 S/N ≥ 3), 2014.8–2023.8, extending 5 yr past the CatWISE baseline: μα* = **+0.48 ± 0.09**, μδ = **−0.57 ± 0.09** ″/yr, agreeing with CatWISE and > 7σ from zero (`followup/`) |
 | Legacy Surveys DR9 (DECam, 2013–2017) | **point source at 1.5″, offset exactly along the WISE motion vector** (+0.92″, −1.22″, as expected ~2 yr after 2015.9). **z_AB = 22.79 (S/N 12); r > 25.0 and g > 25.3 (5σ)**, so r − z > 2.2: an optical dropout, as for a very late T/Y dwarf and not an AGN (`followup/`) |
 | 2MASS, Gaia DR3, Pan-STARRS on the track | nothing, as expected for a Y/late-T dwarf |
@@ -140,7 +140,7 @@ the rate the control predicts for chance confirmations.
 W1−W2 ≈ 2.8–3.4 is the colour of the very latest T dwarfs and the Y dwarfs (≲ 500 K). The time-reversed control never gets
 above W1−W2 = 2.2 at high latitude, and its two reddest hits are in Taurus and Perseus, i.e. young stellar
 objects. This is the most promising object in the whole search. z − W2 ≈ 7.5 (AB−Vega) and the optical dropout fit a
-spectral type around T9–Y0. It is still a **candidate**: it needs deep J/H imaging (VHS is too shallow) or a
+spectral type of about T8–Y0; known dwarfs with this CatWISE colour are mostly T8–T9. It is still a **candidate**: it needs deep J/H imaging (VHS is too shallow) or a
 near-IR spectrum, and a parallax. VizieR also lists it in the Assef et al. (2018) R90 WISE AGN candidate catalogue.
 That catalogue is selected on WISE colour alone, so it says nothing against a brown dwarf.
 
@@ -167,7 +167,7 @@ fail have fitted motions consistent with CatWISE, but at < 3σ. So the test is ~
 
 | CatWISE source | W2 | W1−W2 (CatWISE / AllWISE) | μ (″/yr) | d_phot (pc) | PS1 on track | note |
 |---|---|---|---|---|---|---|
-| **J204928.79−443146.9** | 15.33 | **3.42 / > 3.3** | 0.71 | ~17 | — | Y-dwarf colours, see above |
+| **J204928.79−443146.9** | 15.33 | **3.42 / > 3.3** | 0.71 | ~20 | — | T8–Y0 colours, see above |
 | J092328.77−195927.1 | 14.80 | 1.38 / 1.39 | 0.24 | 31 | z 20.9, y 19.3 | z−y ≈ 1.6; Legacy Surveys: z-only point source (z_AB 20.1, no g/r): **T-dwarf dropout** |
 | J143327.65+092806.9 | 14.84 | 1.11 / 1.14 | 0.22 | 37 | z 21.0, y 19.4 | z−y ≈ 1.6; Legacy Surveys: z-only point source (z_AB 20.1, no g/r): **T-dwarf dropout** |
 | J201201.07−062036.6 | 15.23 | 1.37 / 1.66 | 0.29 | 38 | y 20.1 only | |
@@ -176,7 +176,7 @@ fail have fitted motions consistent with CatWISE, but at < 3σ. So the test is ~
 | J171615.68+340159.2 | 15.54 | 1.09 / 1.09 | 0.27 | 51 | z 21.6, y 19.6 | Legacy Surveys: z-only (z_AB 20.5), but fitted as extended |
 | J234430.82−173143.8 | 14.81 | 1.20 / 1.27 | 0.20 | 34 | grizy all detected | **doubtful**: a Gaia star (G = 19.6, ϖ = 0.6 mas, μ = 9 mas/yr) sits 1″ away; probably a blend |
 
-So the high-latitude search ends with **one strong Y-dwarf candidate and six plausible new T dwarfs at 30–50 pc** (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
+So the high-latitude search ends with **one very cold (T8–Y0) candidate and six plausible new T dwarfs at 30–50 pc** (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
 each confirmed at three independent epochs (AllWISE 2010, CatWISE 2015.9, NEOWISE 2014–2024) and absent from
 SIMBAD and 27 discovery tables. **The 8 plane candidates are not confirmed by NEOWISE.** The fast ones (J2046+3013,
 J0455+5140) resolve to stationary sources, so the plane list should be treated as probable blends. In crowded fields
