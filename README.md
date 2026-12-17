@@ -8,7 +8,7 @@ measure blind recovery. Null and negative results are reported as results.
 
 ![summary](results/summary.png)
 
-**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10° (see *Away from the plane*: one strong Y-dwarf-like candidate, CWISE J204928.79−443146.9). Machine-readable totals are in
+**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: one strong Y-dwarf candidate, **CWISE J204928.79−443146.9** (W1−W2 = 3.4, ~17 pc), plus six plausible new T dwarfs, all confirmed at three epochs. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
 [`results/summary.json`](results/summary.json).
 
 - **Area:** the whole band |b| < 10°, **7,160 deg²**, streamed as 184 HEALPix tiles (nside 8; 9,900 deg² including the parts of edge tiles outside the band). 301,297 CatWISE rows passed
@@ -145,6 +145,37 @@ Other red, uncatalogued movers (W1−W2 > 1.8): J021322.97+383204.1 (2.23, but P
 *time-reversed* track: suspicious) and J162606.52−231126.9 (1.90, in ρ Oph, so probably a YSO). Full list:
 `results/highlat/candidates.csv` (status `not in SIMBAD`) joined with `bd_lists.csv`, `ps1_track.csv` and
 `track_check.csv`.
+
+**Third epoch: NEOWISE single exposures (`src/neowise_track.py`, `neowise_track.csv`).** Each uncatalogued mover
+and each control hit is refitted from NEOWISE-R single-exposure detections (2014–2024, W2 S/N ≥ 3). The track is
+clipped at 4″, starting from the CatWISE solution. A source passes only if it moves at > 3σ and agrees with CatWISE
+within 3σ.
+
+| | moves, agrees with CatWISE | no significant motion | disagrees / too few detections |
+|---|---|---|---|
+| high-latitude uncatalogued movers (31) | **8** | 19 | 0 / 4 |
+| high-latitude control hits (14) | **0** | 11 | 1 / 2 |
+| plane candidates (8) | **0** | 7 | 1 / 0 |
+| plane control hits (3) | 0 | 2 | 0 / 1 |
+
+The control never passes, so this test is a clean discriminator. The 8 high-latitude survivors:
+
+| CatWISE source | W2 | W1−W2 (CatWISE / AllWISE) | μ (″/yr) | d_phot (pc) | PS1 on track | note |
+|---|---|---|---|---|---|---|
+| **J204928.79−443146.9** | 15.33 | **3.42 / > 3.3** | 0.71 | ~17 | — | Y-dwarf colours, see above |
+| J092328.77−195927.1 | 14.80 | 1.38 / 1.39 | 0.24 | 31 | z 20.9, y 19.3 | z−y ≈ 1.6: T-like |
+| J143327.65+092806.9 | 14.84 | 1.11 / 1.14 | 0.22 | 37 | z 21.0, y 19.4 | z−y ≈ 1.6: T-like |
+| J201201.07−062036.6 | 15.23 | 1.37 / 1.66 | 0.29 | 38 | y 20.1 only | |
+| J193713.96−551440.0 | 15.03 | 1.14 / 1.13 | 0.22 | 39 | south of PS1 | |
+| J104731.52+820036.8 | 15.44 | 1.26 / 1.12 | 0.23 | 44 | z 21.0 | |
+| J171615.68+340159.2 | 15.54 | 1.09 / 1.09 | 0.27 | 51 | z 21.6, y 19.6 | |
+| J234430.82−173143.8 | 14.81 | 1.20 / 1.27 | 0.20 | 34 | grizy all detected | **doubtful**: a Gaia star (G = 19.6, ϖ = 0.6 mas, μ = 9 mas/yr) sits 1″ away; probably a blend |
+
+So the high-latitude search ends with **one strong Y-dwarf candidate and six plausible new T dwarfs at 30–50 pc**,
+each confirmed at three independent epochs (AllWISE 2010, CatWISE 2015.9, NEOWISE 2014–2024) and absent from
+SIMBAD and 27 discovery tables. **The 8 plane candidates are not confirmed by NEOWISE.** The fast ones (J2046+3013,
+J0455+5140) resolve to stationary sources, so the plane list should be treated as probable blends. In crowded fields
+the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "unconfirmed", not "refuted".
 
 **Companion scan (`results/highlat/cpm_scan_highlat.csv`).** 24 forward pairs and **0** time-reversed pairs. Every
 forward pair is a known benchmark: Ross 458C, GJ 570D, Wolf 940B, Wolf 1130B, G 204-39B, LP 738-14B, HD 126053B,
