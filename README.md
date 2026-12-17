@@ -161,7 +161,9 @@ within 3σ.
 | plane candidates (8) | **0** | 7 | 1 / 0 |
 | plane control hits (3) | 0 | 2 | 0 / 1 |
 
-The control never passes, so this test is a clean discriminator. The 8 high-latitude survivors:
+The control never passes. As a check of efficiency, 15 randomly chosen *known* T/Y dwarfs at the same faintness
+(W2 > 14.8, μ < 1″/yr) were run through the same test (`neowise_known_validation.csv`): **12/15 pass**. The 3 that
+fail have fitted motions consistent with CatWISE, but at < 3σ. So the test is ~80 % efficient, with 0/14 false passes. The 8 high-latitude survivors:
 
 | CatWISE source | W2 | W1−W2 (CatWISE / AllWISE) | μ (″/yr) | d_phot (pc) | PS1 on track | note |
 |---|---|---|---|---|---|---|
