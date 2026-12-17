@@ -133,15 +133,16 @@ the rate the control predicts for chance confirmations.
 | AllWISE 2010 counterpart | J204928.59−443143.9, **0.15″** from the back-propagated position (tolerance 1.26″) |
 | colour-predicted distance | ~17 pc (the relation is extrapolated at this colour, so treat as ~10–25 pc); v_tan ≈ 60 km/s |
 | NEOWISE single exposures (independent check) | 20 detections (W2 S/N ≥ 3), 2014.8–2023.8, extending 5 yr past the CatWISE baseline: μα* = **+0.48 ± 0.09**, μδ = **−0.57 ± 0.09** ″/yr, agreeing with CatWISE and > 7σ from zero (`followup/`) |
+| Legacy Surveys DR9 (DECam, 2013–2017) | **point source at 1.5″, offset exactly along the WISE motion vector** (+0.92″, −1.22″, as expected ~2 yr after 2015.9). **z_AB = 22.79 (S/N 12); r > 25.0 and g > 25.3 (5σ)**, so r − z > 2.2: an optical dropout, as for a very late T/Y dwarf and not an AGN (`followup/`) |
 | 2MASS, Gaia DR3, Pan-STARRS on the track | nothing, as expected for a Y/late-T dwarf |
 | SIMBAD, 27 BD/high-PM tables, web search | nothing found |
 
 W1−W2 ≥ 3 is the colour of Y dwarfs and the very latest T dwarfs (≲ 450 K). The time-reversed control never gets
 above W1−W2 = 2.2 at high latitude, and its two reddest hits are in Taurus and Perseus, i.e. young stellar
-objects. This is the most promising object in the whole search. It is still a **candidate**: it needs the unWISE
-time-series blink, deep J/H imaging (a Y dwarf at 17 pc would be J ≈ 21–22, below VHS) and a Spitzer/JWST-class
-parallax. Not checked yet: the VHS/DES/Legacy Survey images (the VizieR mirror queries returned nothing for those
-tables, including at control positions, so that check failed rather than came back empty).
+objects. This is the most promising object in the whole search. z − W2 ≈ 7.5 (AB−Vega) and the optical dropout fit a
+spectral type around T9–Y0. It is still a **candidate**: it needs deep J/H imaging (VHS is too shallow) or a
+near-IR spectrum, and a parallax. VizieR also lists it in the Assef et al. (2018) R90 WISE AGN candidate catalogue.
+That catalogue is selected on WISE colour alone, so it says nothing against a brown dwarf.
 
 Other red, uncatalogued movers (W1−W2 > 1.8): J021322.97+383204.1 (2.23, but Pan-STARRS has an object on its
 *time-reversed* track: suspicious) and J162606.52−231126.9 (1.90, in ρ Oph, so probably a YSO). Full list:
