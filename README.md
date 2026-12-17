@@ -8,7 +8,7 @@ measure blind recovery. Null and negative results are reported as results.
 
 ![summary](results/summary.png)
 
-**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: six plausible new T dwarfs at 30–50 pc, each confirmed at three epochs. The very red mover CWISE J204928.79−443146.9, briefly reported here as a new candidate, turned out to be a known T7 (Tinney et al. 2018); see the correction below. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
+**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10°. Headline: five plausible new T dwarfs at 27–53 pc, each confirmed at three or more epochs. The two strongest are CWISE J092328.77−195927.1 (≈T5, ≈27 pc) and CWISE J143327.65+092806.9 (≈T3.5, ≈38 pc). The very red mover CWISE J204928.79−443146.9, briefly reported here as a new candidate, turned out to be a known T7 (Tinney et al. 2018); see the correction below. The plane candidates did *not* survive the NEOWISE test (see *Away from the plane*). Machine-readable totals are in
 [`results/summary.json`](results/summary.json).
 
 - **Area:** the whole band |b| < 10°, **7,160 deg²**, streamed as 184 HEALPix tiles (nside 8; 9,900 deg² including the parts of edge tiles outside the band). 301,297 CatWISE rows passed
@@ -189,29 +189,40 @@ fail have fitted motions consistent with CatWISE, but at < 3σ. So the test is ~
 | J171615.68+340159.2 | 15.54 | 1.09 / 1.09 | 0.27 | 51 | z 21.6, y 19.6 | Legacy Surveys: z-only (z_AB 20.5), but fitted as extended |
 | J234430.82−173143.8 | 14.81 | 1.20 / 1.27 | 0.20 | 34 | grizy all detected | **doubtful**: a Gaia star (G = 19.6, ϖ = 0.6 mas, μ = 9 mas/yr) sits 1″ away; probably a blend |
 
-So the high-latitude search ends with **six plausible new T dwarfs at 30–50 pc** (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
+So the NEOWISE test leaves **six plausible T dwarfs at 30–50 pc**; one of them (J1937−5514) later turned out to be in the 2026 Backyard Worlds list, so five remain (see the vetting below) (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
 each confirmed at three independent epochs (AllWISE 2010, CatWISE 2015.9, NEOWISE 2014–2024) and absent from
 SIMBAD, 27 discovery tables and the UltracoolSheet. **The 8 plane candidates are not confirmed by NEOWISE.** The fast ones (J2046+3013,
 J0455+5140) resolve to stationary sources, so the plane list should be treated as probable blends. In crowded fields
 the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "unconfirmed", not "refuted".
 
-**Vetting the six T-dwarf candidates (2026-12-17; `results/highlat/followup/`).**
-- **UltracoolSheet v2.0:** none of the six is listed (`ucs_check.csv`).
-- **VHS (ESO catalogue facility):**
-  - J0923−1959, J2012−0620 and J1937−5514 are detected within 0.4″ of their motion-propagated positions, with J =
-    17.05, 17.87 and 17.10 (`six_vhs.csv`).
-  - The known T7 J2049−4431 was run as a check and gives J−W2 = 3.0, as expected.
-  - J0923−1959 has J−Ks = −0.09, a mid-T colour.
-  - J2012−0620 is classed as extended, with J−Ks = 0.70, so it may be a blend.
-  - J1433, J1047 and J1716 lie outside VHS. The northern UKIDSS/UHS catalogues could not be queried (the VizieR mirror
-    returned nothing, even for 2′ cones, and NOIRLab Data Lab was down).
-- **Photometric types and distances:** from W1−W2 and J−Ks, calibrated on UltracoolSheet field dwarfs, the types are
-  T3–T5 at 27–53 pc. J0923−1959 is the nearest, at about 27 pc (T5).
-- **Wide companions:** Gaia DR3 out to 1° finds nothing within 10⁴ au (`six_wide_companions.csv`).
-- **Literature:** a web search finds nothing for any of the six.
-- **All-VizieR cone search:** complete for J0923−1959 only, which returns only generic surveys. The other five are pending, because the CfA mirror was timing out.
+**Vetting the T-dwarf candidates (2026-12-17; `results/highlat/followup/`).** Five of the six survive.
 
-A draft Research Note is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure. It is not
+- **Recent discovery lists.**
+  - The UltracoolSheet v2.0 lists none of the six.
+  - The Backyard Worlds 2026 table (Schneider et al. 2026, AJ 171, 341; 3,086 L/T discoveries, read from its
+    machine-readable table) contains **J1937−5514** (T4, 35 pc), so that one is not new. It also contains one other of
+    our movers (`byw2026_match.csv`).
+  - The SPHEREx T/Y tables of Cepeda-Arroita & Rebolo (2026, arXiv:2611.37777; 978 designations) contain none of the
+    five. They do contain 26 of our other high-latitude movers that SIMBAD lacks, which independently supports those
+    movers as real T dwarfs. That search requires W1−W2 ≥ 1.5, and the five fall below it.
+- **Near-infrared.**
+  - VHS detects J0923−1959, J2012−0620 and J1937−5514 within 0.4″ of their motion-propagated positions
+    (`six_vhs.csv`). The known T7 J2049−4431 was run as a check and gives J−W2 = 3.0.
+  - UKIDSS LAS DR11 detects **J1433+0928 in 2008.3, 0.1″ from its propagated position**. Its UKIDSS proper motion,
+    (−204, +29) mas/yr, is independent of WISE and agrees. Its colours (Y−J = 1.22, J−H = 0.22, J−K = 0.23) are those
+    of an early/mid T dwarf (`six_ukidss.csv`).
+  - J1047+8200 and J1716+3401 have no near-infrared survey coverage that we could reach.
+- **Optical (Legacy Surveys DR10).** J0923−1959 has i−z = 3.5 and J1433+0928 has i−z ≈ 3.8, both T-dwarf dropouts.
+  J2012−0620 has no DR10 counterpart.
+- **Photometric types and distances:** T3–T5 at 27–53 pc. **J0923−1959 (≈T5, ≈27 pc) and J1433+0928 (≈T3.5,
+  ≈38 pc) are the strongest.** J2012−0620 (extended in VHS, J−Ks = 0.70) and J1716+3401 (extended in Legacy Surveys)
+  are the weakest.
+- **Wide companions:** Gaia DR3 out to 1° finds nothing within 10⁴ au (`six_wide_companions.csv`).
+- **Literature:** a web search finds nothing for any of the five.
+- **All-VizieR cone search:** complete for J0923−1959 only, which returns only generic surveys. The other four are
+  still pending, because the CfA mirror was timing out.
+
+A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure. It is not
 submitted, and the objects are candidates until spectroscopy.
 
 **Companion scan (`results/highlat/cpm_scan_highlat.csv`).** 24 forward pairs and **0** time-reversed pairs. Every
@@ -263,7 +274,7 @@ WISE J1639−6847 and a T7.5 whose CatWISE motion has the wrong sign. One known 
   blind recovery from 5/16 to 12/16.
 - **Colour consistency between epochs** kills diffraction spikes. **W2−W3** kills dusty wanderers. **Mover
   clustering** kills light echoes.
-- **Check the UltracoolSheet before calling anything new.** SIMBAD and VizieR both missed a published T7 (Tinney et al. 2018) that this search briefly reported as a new candidate.
+- **Check the UltracoolSheet *and* the newest discovery papers' own tables before calling anything new.** SIMBAD and VizieR both missed a published T7 (Tinney et al. 2018), and a 2026 Backyard Worlds table not yet in VizieR contained a sixth candidate.
 - **SIMBAD stores recent discoveries at later epochs.** Search at both the current and the back-propagated
   position.
 - **The selected population misses known T dwarfs that are blended, saturated, or moving < 0.3″/yr** (21 of 44 in
@@ -285,7 +296,7 @@ The SIMBAD query that makes `data/simbad_ucd.csv`, run on the `basic` table:
 
 ## Next steps
 
-- Follow up the six T-dwarf candidates: near-IR photometry and spectra.
+- Near-IR spectra of the five T-dwarf candidates, J0923−1959 first; near-IR photometry for J1047+8200 and J1716+3401.
 - Image the candidates at the unWISE time-resolved epochs (WiseView-style blinks).
 - Use VVV/VIRAC2 (|b| < 2° in the bulge and southern disc) and UKIDSS GPS for 2–3 more epochs and colours.
 
