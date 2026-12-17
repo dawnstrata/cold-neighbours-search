@@ -4,7 +4,8 @@
 objects are candidates until near-infrared spectra are taken. Every number comes from code in this repository: the
 table from [`src/note_figure.py`](../src/note_figure.py), via `results/highlat/followup/five_candidates.csv`.*
 
-**Craig Walton** (ORCID [0000-0003-2659-644X](https://orcid.org/0000-0003-2659-644X)) — affiliation to be added
+**Craig R. Walton** (ORCID [0000-0003-2659-644X](https://orcid.org/0000-0003-2659-644X))  
+Trinity College & Institute of Astronomy, University of Cambridge, UK
 
 ---
 
