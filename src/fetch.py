@@ -63,9 +63,10 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--maxb', type=float, default=10)
     ap.add_argument('--pix', type=int, nargs='*')
+    ap.add_argument('--all', action='store_true', help='every nside-8 pixel on the sky (already-fetched ones are skipped)')
     a = ap.parse_args()
     os.makedirs(TILES, exist_ok=True)
-    todo = a.pix or tiles(a.maxb)
+    todo = a.pix or (list(range(HP.npix)) if a.all else tiles(a.maxb))
     print(f'{len(todo)} tiles', flush=True)
     t0 = time.time()
     for i, p in enumerate(todo):

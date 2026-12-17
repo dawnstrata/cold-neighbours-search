@@ -38,7 +38,8 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IRSA = 'https://irsa.ipac.caltech.edu/TAP/sync'
-MAXB = 10.0
+MAXB = float(os.environ.get('CNS_MAXB', 10.0))   # |b| range searched (env CNS_MINB/CNS_MAXB; default the plane)
+MINB = float(os.environ.get('CNS_MINB', 0.0))
 DT = (57170.0 - 55400.0) / 365.25   # CatWISE reference epoch minus AllWISE mean epoch (~4.85 yr)
 R_MATCH = 3.0                       # arcsec (search radius; the accepted offset is set per source below)
 MW2_POLY = [-0.1694, 1.6744, 10.3795]   # M_W2(W1-W2), from known.py calibration
@@ -65,7 +66,8 @@ def cuts(rows):
     sig = np.hypot(num(rows, 'sigpmra'), num(rows, 'sigpmdec'))
     ab = np.array([r['ab_flags'] for r in rows]); cc = np.array([r['cc_flags'] for r in rows])
     spurious = np.array([any(ch in 'DPHO' for ch in x) for x in cc])   # upper case = flagged as spurious
-    m = ((np.abs(num(rows, 'glat')) < MAXB) & (ab == '00') & ~spurious & (num(rows, 'nb') <= 3)
+    gb = np.abs(num(rows, 'glat'))
+    m = ((gb < MAXB) & (gb >= MINB) & (ab == '00') & ~spurious & (num(rows, 'nb') <= 3)
          & (pm >= 6 * sig) & (num(rows, 'w2snr_pm') >= 10) & (w2 < 15.6) & (w2 > 8.0))
     return [r for r, k in zip(rows, m) if k]
 
@@ -207,7 +209,8 @@ def main():
     print(f'AllWISE at 2010 position: {nconf}; at time-reversed position (control): {nctrl} '
           f'(before the swarm veto: {sum(r["confirmed_raw"] for r in cands)} / {sum(r["control_raw"] for r in cands)})', flush=True)
     keys = list(cands[0].keys()) if cands else []
-    with open(os.path.join(ROOT, 'results', 'candidates_all.csv'), 'w', newline='') as fh:
+    os.makedirs(os.path.join(ROOT, os.environ.get('CNS_RES', 'results')), exist_ok=True)
+    with open(os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), 'candidates_all.csv'), 'w', newline='') as fh:
         w = csv.DictWriter(fh, keys); w.writeheader(); w.writerows(cands)
 
 

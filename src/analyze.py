@@ -17,9 +17,20 @@ from astropy.coordinates import SkyCoord
 import astropy.units as u
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, 'results')
+RES = os.path.join(ROOT, os.environ.get('CNS_RES', 'results'))
 HP = HEALPix(nside=8, order='nested', frame='icrs')
-MAXB = 10.0
+MAXB = float(os.environ.get('CNS_MAXB', 10.0))
+MINB = float(os.environ.get('CNS_MINB', 0.0))
+
+
+def footprint(done):
+    """Area (deg2) of the streamed nside-8 pixels with MINB <= |b| < MAXB, and of the whole band, via nside-128 children."""
+    fine = HEALPix(nside=128, order='nested', frame='icrs')
+    b = np.abs(fine.healpix_to_skycoord(np.arange(fine.npix)).galactic.b.deg)
+    inb = (b >= MINB) & (b < MAXB)
+    parent = np.arange(fine.npix) // 256
+    a = fine.pixel_area.to(u.deg ** 2).value
+    return round(a * np.sum(inb & np.isin(parent, list(done))), 0), round(a * np.sum(inb), 0)
 
 
 def f(r, k):
@@ -42,7 +53,7 @@ def main():
         if f(r, 'sptn') < 20:
             continue
         c = SkyCoord(f(r, 'ra') * u.deg, f(r, 'dec') * u.deg)
-        if abs(c.galactic.b.deg) < MAXB and int(HP.skycoord_to_healpix(c)) in done:
+        if MINB <= abs(c.galactic.b.deg) < MAXB and int(HP.skycoord_to_healpix(c)) in done:
             ink.append(r)
     rec = []
     for r in ink:
@@ -57,7 +68,8 @@ def main():
         w = csv.DictWriter(fh, list(rec[0].keys()) if rec else ['name']); w.writeheader(); w.writerows(rec)
     # the selection's target population: within reach of AllWISE (W2 < 15.6) and moving > 0.3"/yr
     tgt = [r for r in rec if r['w2'] < 15.6 and r['mu'] > 0.3 and r['w1w2'] > 1.0]
-    summ = dict(tiles_done=len(done), tiles_total=184, area_deg2=round(len(done) * HP.pixel_area.to(u.deg ** 2).value, 0),
+    area, band = footprint(done)
+    summ = dict(b_range=[MINB, MAXB], tiles_done=len(done), area_deg2=area, band_area_deg2=band,
                 rows_streamed=sum(1 for _ in allc) and None,
                 n_quality=len(allc), n_confirmed=len(conf), n_control=len(ctrl),
                 n_new=sum(r['status'] == 'not in SIMBAD' for r in conf),
@@ -83,7 +95,7 @@ def main():
         if r['status'] == 'not in SIMBAD':
             ax[0].annotate(r['source_name'][:5] + r['source_name'][10:15], (f(r, 'w1w2'), f(r, 'mu')), fontsize=7)
     ax[0].set_yscale('log'); ax[0].set_xlabel('W1 - W2 (CatWISE)'); ax[0].set_ylabel('total motion ("/yr)')
-    ax[0].legend(fontsize=8); ax[0].set_title('Galactic plane |b| < 10°: candidates')
+    ax[0].legend(fontsize=8); ax[0].set_title(f'{MINB:g}° <= |b| < {MAXB:g}°: candidates')
     st = sorted({r['stage'] for r in rec})
     cols = dict(zip(st, ['tab:green', 'tab:red', 'tab:purple', '0.5']))
     for s_ in st:

@@ -1,7 +1,11 @@
 {
- "tiles_done": 184,
- "tiles_total": 184,
- "area_deg2": 9884.0,
+ "b_range": [
+  0.0,
+  10.0
+ ],
+ "tiles_done": 518,
+ "area_deg2": 7160.0,
+ "band_area_deg2": 7164.0,
  "n_quality": 71470,
  "n_confirmed": 30,
  "n_control": 3,

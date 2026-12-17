@@ -24,7 +24,7 @@ def cone(tab, cols, ra, de, rad):
 
 def main():
     out = []
-    for c in csv.DictReader(open(os.path.join(ROOT, 'results', 'candidates.csv'))):
+    for c in csv.DictReader(open(os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), 'candidates.csv'))):
         if c['status'].startswith('known'):
             continue
         ra0, de0, px, py = (float(c[k]) for k in ('ra_pm', 'dec_pm', 'pmra', 'pmdec'))
@@ -52,7 +52,7 @@ def main():
         res['gaia_at_catwise_pos'] = '; '.join(f"G={float(r['phot_g_mean_mag']):.1f} pm=({r['pmra'][:6]},{r['pmdec'][:6]})" for r in g)
         out.append(res)
         print(res, flush=True)
-    with open(os.path.join(ROOT, 'results', 'track_check.csv'), 'w', newline='') as fh:
+    with open(os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), 'track_check.csv'), 'w', newline='') as fh:
         w = csv.DictWriter(fh, list(out[0].keys())); w.writeheader(); w.writerows(out)
 
 

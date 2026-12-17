@@ -48,9 +48,9 @@ def main(path):
                     res[key] += f"{r['objName']} (t={t:+.1f}y sep={d:.1f}\" n={r['nDetections']} grizy={mags}); "
         out.append(res)
         print(res['source_name'], res['status'], '| fwd:', res['fwd'] or '-', '| rev:', res['rev'] or '-', flush=True)
-    with open(os.path.join(ROOT, 'results', 'ps1_track.csv'), 'w', newline='') as fh:
+    with open(os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), 'ps1_track.csv'), 'w', newline='') as fh:
         w = csv.DictWriter(fh, list(out[0].keys())); w.writeheader(); w.writerows(out)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'results', 'candidates.csv'))
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), 'candidates.csv'))

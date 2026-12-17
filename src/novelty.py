@@ -58,7 +58,7 @@ def simbad_near(rows):
 
 
 def main():
-    allc = list(csv.DictReader(open(os.path.join(ROOT, 'results', 'candidates_all.csv'))))
+    allc = list(csv.DictReader(open(os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), 'candidates_all.csv'))))
     known = {r['cw_source_name']: f"{r['name']} [{r['spt']}]" for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'known_catwise.csv'))) if r['cw_source_name']}
     for tag, key in (('candidates', 'confirmed'), ('control_hits', 'control_hit')):
         rows = [r for r in allc if r[key] == 'True']
@@ -70,7 +70,7 @@ def main():
                 (' T' in s or ' Y' in s or ' L' in s or ' sdT' in s or ' sdL' in s) for s in near.get(i, []))
             r['status'] = 'known UCD/low-mass' if (r['known_ucd'] or ucd) else ('SIMBAD object nearby' if r['simbad_15as'] else 'not in SIMBAD')
         rows.sort(key=lambda r: float(r['d_phot_pc']))
-        with open(os.path.join(ROOT, 'results', f'{tag}.csv'), 'w', newline='') as fh:
+        with open(os.path.join(ROOT, os.environ.get('CNS_RES', 'results'), f'{tag}.csv'), 'w', newline='') as fh:
             if rows:
                 w = csv.DictWriter(fh, list(rows[0].keys())); w.writeheader(); w.writerows(rows)
         print(f'{tag}: {len(rows)}; ' + ', '.join(f"{s}: {sum(r['status'] == s for r in rows)}" for s in ('known UCD/low-mass', 'SIMBAD object nearby', 'not in SIMBAD')))

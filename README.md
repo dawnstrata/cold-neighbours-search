@@ -11,7 +11,7 @@ measure blind recovery. Null and negative results are reported as results.
 **Status as of 2026-12-16 (one night, first full pass of the plane).** Machine-readable totals are in
 [`results/summary.json`](results/summary.json).
 
-- **Area:** 184 HEALPix tiles (nside 8), **9,900 deg²** (|b| < 10°, all longitudes). 301,297 CatWISE rows passed
+- **Area:** the whole band |b| < 10°, **7,160 deg²**, streamed as 184 HEALPix tiles (nside 8; 9,900 deg² including the parts of edge tiles outside the band). 301,297 CatWISE rows passed
   the loose server-side cuts (W1−W2 > 1, motion > 0.2″/yr, motion S/N > 4, W2 S/N > 8). Only those rows were
   stored: 59 MB.
 - **Quality cuts:** 71,470 sources. Almost all are crowding and nebular artefacts, which is why the epoch test
@@ -62,6 +62,42 @@ control hits are in [`results/control_hits.csv`](results/control_hits.csv).
 back-propagated position. Many Backyard Worlds and CatWISE discoveries are not yet in SIMBAD. Before following any
 candidate up, check the published discovery lists (e.g. Meisner et al. 2020; Kirkpatrick et al. 2021, 2024;
 Backyard Worlds papers) and the UltracoolSheet.
+
+**Literature cross-check across all of VizieR (`src/vizier_any.py`, `results/vizier_any.csv`).** For each candidate,
+every VizieR catalogue with a source within 5″ was listed, at both the CatWISE and the J2000 position.
+- **No brown-dwarf, Backyard Worlds or ultracool catalogue lists any of the 6 candidates where the query worked.**
+  For the other 4 (J0455+5140, J0646+0055, J0334+5835, J0152+5509) the all-catalogue query timed out twice.
+- The 110–152 catalogues per position are generic surveys plus K/M-dwarf and high-proper-motion lists. They come
+  from unrelated field stars within 5″, which is normal in the plane.
+- Checking Gaia DR3 directly (`r` ≤ 14″) supports this. No candidate has a Gaia source within 2″ moving like it, and
+  no nearby (ϖ > 5 mas) Gaia star sits within 13″ of any of them.
+- **One loose end:** VizieR lists the Gaia Catalogue of Nearby Stars and Kervella et al. 2022 within 5″ of
+  J073659.44−194732.5. Nothing in Gaia DR3 at that position explains this, so it should be checked by hand.
+
+## Wide companions: Gaia co-moving primaries for every mover (`src/cpm_scan.py`)
+
+All 71,470 quality-cut movers in the plane were searched for a Gaia DR3 star that shares their motion. The criteria
+were:
+- within 0.1°, and less than 10⁴ au at the Gaia parallax;
+- ϖ > 2 mas, with ϖ/σ > 5;
+- PM matching within max(3σ, 15 %, 20 mas/yr);
+- M_W2 at that parallax within 2 mag of the colour-predicted value.
+
+The control repeats the search with each mover's motion reversed. Results are in `results/cpm_scan_plane.csv`.
+
+| | pairs | best Δμ (mas/yr) |
+|---|---|---|
+| forward | 7 movers (incl. one self-match: WISE J1928+2356 is itself in Gaia, ϖ = 146 mas) | 11.5 |
+| reversed control | 4 movers | 56.9 |
+
+The tightest forward pairs are both known, and were recovered blind:
+- **CWISE J005559.92+594744.3 (T8) + LSPM J0055+5948 (DC white dwarf)**, separated by 18″ = 411 au at 22.8 pc,
+  Δμ = 11.5 mas/yr. A rare benchmark: a cold brown dwarf with a white dwarf companion that dates it.
+- **HD 65486B + HD 65486**, Δμ = 34 mas/yr.
+
+The rest are as loose as the control (Δμ ≥ 59 mas/yr). One case, J171512.20−263422.3, lies 163″ from 36 Oph
+(G = 4.8). It is most likely a WISE artefact of that bright star, and artefacts move with their star. **No new
+co-moving pair.**
 
 ## Method
 
