@@ -15,7 +15,8 @@
 \author[0000-0003-2659-644X]{Craig R.\ Walton}
 \affiliation{Trinity College, University of Cambridge, Trinity Street, Cambridge CB2 1TQ, UK}
 \affiliation{Institute of Astronomy, University of Cambridge, Madingley Road, Cambridge CB3 0HA, UK}
-\email{EMAIL-TO-ADD}  % fill in before submission; kept out of the public repo
+% The author email lives in email.tex, which is git-ignored so it is not published in the public repo.
+\IfFileExists{email.tex}{\input{email.tex}}{\email{address withheld in public draft}}
 
 \begin{abstract}
 I report five uncatalogued T-dwarf candidates at photometric distances of 27--53\,pc, found in a CatWISE2020 search for fast red movers. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, and seen in WISE images spanning 2010--2024; time-reversed controls fail. Near-infrared and optical photometry give photometric types T3--T5, and all five are red optical dropouts with no Gaia counterpart. The strongest are CWISE J092328.77$-$195927.1 ($\approx$T5, $\approx$27\,pc) and CWISE J143327.65$+$092806.9 ($\approx$T3.5, $\approx$38\,pc), the latter detected by UKIDSS in 2008 at its predicted position. None is in SIMBAD, the UltracoolSheet, the SIMPLE archive, or thirteen 2026 brown-dwarf papers, including Backyard Worlds, SPHEREx and Euclid searches. Spectroscopy is needed to confirm them.
@@ -64,7 +65,7 @@ All data are public (IRSA, ESO, NOIRLab Astro Data Lab, MAST, Zenodo, SIMPLE). C
 \begin{acknowledgments}
 \textit{AI disclosure.} This Note is an output of an experimental, AI-driven public science effort in astronomy. The search design, code, catalogue queries, vetting and first draft of the text were produced by an AI coding agent (Claude Code with Claude Opus 5.5, Anthropic) working under my direction. I set the scientific aims and standards, reviewed the results and the text, and take full responsibility for the content.
 
-\textit{Funding.} This work received no specific funding. % AUTHOR: confirm, or replace with your fellowship/grant details.
+\textit{Funding.} I am funded by a Junior Research Fellowship from Trinity College, Cambridge.
 
 This publication uses data from WISE, a joint project of UCLA and JPL/Caltech funded by NASA, and from NEOWISE, a JPL/Caltech project funded by NASA's Planetary Science Division; and data from the ESA mission Gaia, processed by DPAC. It uses VISTA (VHS, ESO programme 179.A-2010), UKIDSS, Pan-STARRS1 and Legacy Surveys data, the SIMBAD and VizieR services (CDS, Strasbourg), the UltracoolSheet, and the SIMPLE archive.
 \end{acknowledgments}
