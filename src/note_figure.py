@@ -1,9 +1,9 @@
 """Figure and data table for the discovery-note draft (docs/discovery_note_draft.md).
 
-Panel (a): W2 vs W1-W2 for UltracoolSheet field dwarfs (grey, coloured by type) with the six candidates.
-Panel (b): NEOWISE single-exposure proper motion vs CatWISE proper motion, for the six candidates, the
+Panel (a): W2 vs W1-W2 for UltracoolSheet field dwarfs (grey, coloured by type) with the five candidates.
+Panel (b): NEOWISE single-exposure proper motion vs CatWISE proper motion, for the five candidates, the
 time-reversed control hits and the known-dwarf validation sample.
-Writes results/highlat/followup/six_candidates.csv and docs/discovery_note_fig.png.
+Writes results/highlat/followup/five_candidates.csv and docs/discovery_note_fig.png.
 """
 import csv, os
 import numpy as np
@@ -63,7 +63,7 @@ def main():
         c = cand[n]
         ax[0].plot(fl(c['w1w2']), fl(c['w2mpro_pm']), '*', ms=14, mfc='red', mec='k')
     ax[0].set_xlim(-0.2, 4.0); ax[0].set_ylim(16.0, 9.0)
-    ax[0].set_xlabel('W1 - W2 (CatWISE)'); ax[0].set_ylabel('W2'); ax[0].set_title('(a) UltracoolSheet dwarfs (dots) and the six candidates (stars)', fontsize=9)
+    ax[0].set_xlabel('W1 - W2 (CatWISE)'); ax[0].set_ylabel('W2'); ax[0].set_title('(a) UltracoolSheet dwarfs (dots) and the five candidates (stars)', fontsize=9)
 
     def mu(r, a, b):
         return np.hypot(fl(r[a]), fl(r[b]))

@@ -226,7 +226,7 @@ the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "uncon
   **weak**: the known T7 J2049−4431, run as a control, also returns no brown-dwarf catalogue, because its discovery
   table is not in VizieR at that position. Novelty rests on the UltracoolSheet and the 2026 discovery tables above.
 
-A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure; the AASTeX v7 version is [`paper/cold_neighbours_rnaas.tex`](paper/cold_neighbours_rnaas.tex) (compiled: [`paper/cold_neighbours_rnaas.pdf`](paper/cold_neighbours_rnaas.pdf)). It is not
+A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure; the RNAAS-format AASTeX v7 version (one figure, no table, ~830 words) is [`paper/cold_neighbours_rnaas.tex`](paper/cold_neighbours_rnaas.tex) (compiled: [`paper/cold_neighbours_rnaas.pdf`](paper/cold_neighbours_rnaas.pdf)). It is not
 submitted, and the objects are candidates until spectroscopy.
 
 **Companion scan (`results/highlat/cpm_scan_highlat.csv`).** 24 forward pairs and **0** time-reversed pairs. Every
