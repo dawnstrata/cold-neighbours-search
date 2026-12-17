@@ -1,0 +1,5 @@
+name,note,epoch,sep_pred_arcsec,J,eJ,K,eK,mergedClass
+J143327.65+092806.9,no UHS DR3 detection within 2 arcsec of the predicted position,,,,,,,
+J171615.68+340159.2,,2013.672,0.26,17.020403,0.02047,nan,nan,-1
+J171615.68+340159.2,,2022.379,0.16,nan,nan,16.951342,0.055923,-1
+J092906.93+040955.2,no UHS DR3 detection within 2 arcsec of the predicted position,,,,,,,
