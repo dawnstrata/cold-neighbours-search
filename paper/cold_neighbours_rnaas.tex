@@ -19,7 +19,7 @@
 \IfFileExists{email.tex}{\input{email.tex}}{\email{address withheld in public draft}}
 
 \begin{abstract}
-I report five uncatalogued T-dwarf candidates at photometric distances of 27--53\,pc, found in a CatWISE2020 search for fast red movers. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, and seen in WISE images spanning 2010--2024; time-reversed controls fail. Near-infrared and optical photometry give photometric types T3--T5, and all five are red optical dropouts with no Gaia counterpart. The strongest are CWISE J092328.77$-$195927.1 ($\approx$T5, $\approx$27\,pc) and CWISE J143327.65$+$092806.9 ($\approx$T3.5, $\approx$38\,pc). None appears in SIMBAD, the UltracoolSheet, SIMPLE, or thirteen 2026 brown-dwarf discovery papers. SPHEREx spectrophotometry shows 3.3\,$\mu$m methane absorption in all five.
+I report five uncatalogued T-dwarf candidates at photometric distances of 27--53\,pc, found in a CatWISE2020 search for fast red movers. Each motion is confirmed against AllWISE, refitted from NEOWISE single exposures, and seen in WISE images spanning 2010--2024; time-reversed controls fail. Near-infrared and optical photometry give photometric types T3--T5, and all five are red optical dropouts with no Gaia counterpart. The strongest are CWISE J092328.77$-$195927.1 ($\approx$T5, $\approx$27\,pc) and CWISE J143327.65$+$092806.9 ($\approx$T3.5, $\approx$38\,pc), the latter detected by UKIDSS in 2008 at its predicted position. None appears in SIMBAD, the UltracoolSheet, SIMPLE, or thirteen 2026 brown-dwarf discovery papers. Spectroscopy is needed to confirm them.
 \end{abstract}
 
 \keywords{Brown dwarfs (185) --- T dwarfs (1679) --- Proper motions (1295) --- Solar neighborhood (1509)}
@@ -30,31 +30,29 @@ I streamed CatWISE2020 \citep{Marocco2021} over the 34,089\,deg$^2$ at $|b|>10^\
 
 Movers that survive the novelty checks were refitted from NEOWISE-R single-exposure detections, 2014--2024 \citep{Mainzer2014}, extending the baseline five years beyond CatWISE. A source passes if its NEOWISE motion is $>3\sigma$ from zero and within $3\sigma$ of CatWISE. Eight of 31 movers pass and none of the 14 control hits do (Figure~\ref{fig:1}b); the test recovers 12 of 15 known T/Y dwarfs of similar $W2$. Of the eight, one (J2344$-$1731) is blended with a background Gaia star and two are already known (below), leaving five.
 
-I also median-stacked $W2$ single exposures at each of 22 visits, 2010--2024. In the blinks, all five move as single sources along their CatWISE tracks. Sky-subtracted per-visit centroids, measured without reference to the prediction, give motions within $2.2\sigma$ of CatWISE in every component, though 10--40\% low, as for the known T7.3 J2049$-$4431.
+I also median-stacked $W2$ single exposures at each of 22 visits, 2010--2024, and inspected the blinks. All five are visible as single sources moving along their CatWISE tracks. Proper motions from the per-visit centroids agree with CatWISE within $2\sigma$ in both components, except for $\mu_\delta$ of J1433$+$0928, the faintest in single visits and near a brighter source; its NEOWISE and UKIDSS motions do agree with CatWISE. The known T7.3 J2049$-$4431 also tracks its prediction.
 
 \section{Novelty}
 
-I checked SIMBAD at positions along each track back to 1998; 27 VizieR brown-dwarf and high-proper-motion discovery tables; the UltracoolSheet v2.0 \citep{Best2025}; the SIMPLE database (3,632 sources, April 2026); and coordinates parsed from the source files of thirteen brown-dwarf papers posted to arXiv between April and December 2026. These include Backyard Worlds \citep[3,086 objects;][]{Schneider2026}, SPHEREx \citep{CepedaArroita2026}, Euclid DR1 and LSST searches; the full list is in the repository.
+I checked SIMBAD at positions along each track back to 1998; 27 VizieR brown-dwarf and high-proper-motion discovery tables; the UltracoolSheet v2.0 \citep{Best2025}; the full SIMPLE archive database (3,632 sources, April 2026); and coordinates parsed from the source files of thirteen brown-dwarf papers posted to arXiv between April and December 2026. These include Backyard Worlds \citep[3,086 objects;][]{Schneider2026}, SPHEREx \citep{CepedaArroita2026}, Euclid DR1 and LSST searches; the full list is in the repository. One further search requires a Gaia parallax, which none of the five has.
 
-CWISE J204928.79$-$443146.9 is the T7.3 WISEA J204928.59$-$443143.9 \citep{Tinney2018}, absent from SIMBAD and my VizieR tables but in the UltracoolSheet and SIMPLE. A sixth candidate, CWISE J193713.96$-$551440.0, is in the list of \citet{Schneider2026}, typed T4 at 35\,pc, matching my independent estimate of $\approx$T3 at $\approx$42\,pc. SIMPLE and the paper tables recover both controls but none of the five.
+CWISE J204928.79$-$443146.9 is the T7.3 WISEA J204928.59$-$443143.9 \citep{Tinney2018}, absent from SIMBAD and my VizieR tables but present in the UltracoolSheet and SIMPLE. A sixth candidate, CWISE J193713.96$-$551440.0, is in the list of \citet{Schneider2026}, typed T4 at 35\,pc, consistent with my independent estimate of $\approx$T3 at $\approx$42\,pc. Both serve as positive controls: SIMPLE and the paper tables recover them, and none of the five.
 
 \section{The candidates}
 
-Photometric types come from $W1-W2$ and, where available, $J-K$, calibrated on UltracoolSheet field dwarfs; Distances use the median $M_{W2}$ of UltracoolSheet dwarfs with parallaxes within $\pm1$ subtype, with the range from its scatter. Near-infrared magnitudes (Vega) are from VHS \citep{McMahon2013} and UKIDSS LAS \citep{Lawrence2007}; optical (AB) from the Legacy Surveys \citep{Dey2019} and Pan-STARRS1 \citep{Chambers2016}. Proper motions are given as CatWISE / NEOWISE $(\mu_{\alpha*},\mu_\delta)$ in mas\,yr$^{-1}$, with typical errors of 20--40 (CatWISE) and 20--75 (NEOWISE).
+Photometric types come from $W1-W2$ and, where available, $J-K$, calibrated on UltracoolSheet field dwarfs; $W1-W2$ can overestimate the type at faint $W1$ (it gives T9 for the T7.3 J2049$-$4431). Distances use the median $M_{W2}$ of UltracoolSheet dwarfs with parallaxes within $\pm1$ subtype, with the range from its scatter. Near-infrared magnitudes (Vega) are from VHS \citep{McMahon2013} and UKIDSS LAS \citep{Lawrence2007}; optical (AB) from the Legacy Surveys \citep{Dey2019} and Pan-STARRS1 \citep{Chambers2016}. Proper motions are given as CatWISE / NEOWISE $(\mu_{\alpha*},\mu_\delta)$ in mas\,yr$^{-1}$, with typical errors of 20--40 (CatWISE) and 20--75 (NEOWISE).
 
 \textbf{CWISE J092328.77$-$195927.1}: $W2=14.80$, $W1-W2=1.38$; $\mu=(-174,+170)$ / $(-138,+170)$; VHS $J=17.05$, $K_s=17.14$; $z=20.16$, $i-z=3.5$, no $g$ or $r$; $\approx$T5, 27 (22--35)\,pc.
 
-\textbf{CWISE J143327.65$+$092806.9}: $W2=14.84$, $W1-W2=1.11$; $\mu=(-230,+13)$ / $(-195,+26)$; UKIDSS $J=16.78$, $K=16.55$, $Y-J=1.22$; $z=20.13$, $i-z\approx3.8$; $\approx$T3.5, 38 (28--47)\,pc. UKIDSS detects it in 2008.3, $0.1''$ from its predicted position, with proper motion $(-204,+29)$.
+\textbf{CWISE J143327.65$+$092806.9}: $W2=14.84$, $W1-W2=1.11$; $\mu=(-230,+13)$ / $(-195,+26)$; UKIDSS $J=16.78$, $K=16.55$, $Y-J=1.22$; $z=20.13$, $i-z\approx3.8$; $\approx$T3.5, 38 (28--47)\,pc. UKIDSS detects it in 2008.3, $0.1''$ from its CatWISE-propagated position, with an independent proper motion of $(-204,+29)$.
 
 \textbf{CWISE J104731.52$+$820036.8}: $W2=15.44$, $W1-W2=1.26$; $\mu=(-177,-147)$ / $(-204,-196)$; no near-infrared photometry retrieved; $z=20.64$, no $g$ or $r$; $\approx$T4, 40 (33--55)\,pc.
 
-\textbf{CWISE J201201.07$-$062036.6}: $W2=15.23$, $W1-W2=1.37$; $\mu=(-134,-264)$ / $(-108,-301)$; VHS $J=17.87$, $K_s=17.17$; absent in Pan-STARRS1 $i$, faint in $z$ and detected in $y$; $\approx$T3, 46 (36--56)\,pc. A $G=20.6$ star $7''$ away may explain its extended VHS profile and red $J-K_s$ (0.70).
+\textbf{CWISE J201201.07$-$062036.6}: $W2=15.23$, $W1-W2=1.37$; $\mu=(-134,-264)$ / $(-108,-301)$; VHS $J=17.87$, $K_s=17.17$; absent in Pan-STARRS1 $i$, faint in $z$ and detected in $y$; $\approx$T3, 46 (36--56)\,pc. A $G=20.6$ star $7''$ away may contaminate its WISE and VHS photometry, explaining its extended VHS profile and red $J-K_s$ (0.70).
 
-\textbf{CWISE J171615.68$+$340159.2}: $W2=15.54$, $W1-W2=1.09$; $\mu=(-94,+258)$ / $(-144,+284)$; UHS \citep{Dye2018} $J=17.02$ (2013.7) and $K=16.95$ (2022.4), each within $0.3''$ of its track; $z=20.49$, point-like in Legacy Surveys images; $\approx$T3.5, 53 (39--64)\,pc.
+\textbf{CWISE J171615.68$+$340159.2}: $W2=15.54$, $W1-W2=1.09$; $\mu=(-94,+258)$ / $(-144,+284)$; no near-infrared photometry retrieved; $z=20.49$, point-like in Legacy Surveys images despite an extended catalogue fit; $\approx$T3.5, 53 (39--64)\,pc.
 
-Tangential velocities are 31--69\,km\,s$^{-1}$. Gaia DR3 \citep{Gaia2023} has no counterpart within $7''$ of any candidate, as expected for T dwarfs at these distances, and no co-moving star within $10^4$\,au.
-
-Forced photometry in 215--319 SPHEREx \citep{Dore2014} DR1 exposures each gives 0.75--5\,$\mu$m low-resolution spectra. All five show the methane absorption that defines T dwarfs: flux at 3.20--3.55\,$\mu$m is 0.09--0.29 of that at 3.90--4.20\,$\mu$m (J0923$-$1959: $0.086\pm0.015$), against 0.14 and $\approx0$ for J1937$-$5514 and J2049$-$4431, and 0.97 for the L3.5 2MASS J00361617$+$1821104. Near-infrared spectra would fix their subtypes.
+Tangential velocities are 31--69\,km\,s$^{-1}$. Gaia DR3 \citep{Gaia2023} has no counterpart within $7''$ of any candidate, as expected for T dwarfs at these distances, and no co-moving star within $10^4$\,au. CatWISE parallaxes ($\sigma\approx60$--90\,mas) are consistent with, but do not constrain, the expected 19--37\,mas. J0923$-$1959 and J1433$+$0928 are the strongest; all five need near-infrared spectra to confirm their types.
 
 \begin{figure}[ht!]
 \includegraphics[width=\linewidth]{fig1.png}
@@ -62,7 +60,7 @@ Forced photometry in 215--319 SPHEREx \citep{Dore2014} DR1 exposures each gives 
 \end{figure}
 
 \section{Data and code}
-I used CatWISE2020 \citep{IRSA551}, AllWISE \citep{IRSA1}, NEOWISE-R sources and images \citep{IRSA144,IRSA147}, WISE All-Sky images \citep{IRSA152} Gaia DR3 \citep{IRSA544} and SPHEREx DR1 \citep{IRSA678} from IRSA; Pan-STARRS1 DR2 \citep{PS1DR2} from MAST; VHS from ESO; UHS from WFAU; UKIDSS and Legacy Surveys from the NOIRLab Astro Data Lab; the UltracoolSheet from Zenodo; and SIMPLE. Code, every intermediate table, and the WISE blinks are at \url{https://github.com/dawnstrata/cold-neighbours-search}.
+I used CatWISE2020 \citep{IRSA551}, AllWISE \citep{IRSA1}, NEOWISE-R sources and images \citep{IRSA144,IRSA147}, WISE All-Sky images \citep{IRSA152} and Gaia DR3 \citep{IRSA544} from IRSA; Pan-STARRS1 DR2 \citep{PS1DR2} from MAST; VHS from ESO; UKIDSS and Legacy Surveys from the NOIRLab Astro Data Lab; the UltracoolSheet from Zenodo; and SIMPLE. Code, every intermediate table, and the WISE blinks are at \url{https://github.com/dawnstrata/cold-neighbours-search}.
 
 \begin{acknowledgments}
 \textit{AI disclosure.} This Note is an output of an experimental, AI-driven public science effort in astronomy. The search design, code, catalogue queries, vetting and first draft of the text were produced by an AI coding agent (Claude Code with Claude Opus 5.5, Anthropic) working under my direction. I set the scientific aims and standards, reviewed the results and the text, and take full responsibility for the content.

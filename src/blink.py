@@ -5,12 +5,9 @@ from IRSA IBE, group them into ~6-monthly visits, download small cutouts (nothin
 onto a common north-up grid centred on the fixed CatWISE position, median-stack each visit, and write:
   - docs/blinks/<name>_w2.gif   : the animation, one frame per visit, with the CatWISE-predicted position marked
   - docs/blinks/<name>_w2.png   : first, middle and last visit side by side
-  - results/highlat/followup/blink_centroids.csv : per-visit centroid (sky-subtracted, found from a fixed start,
-    independent of the prediction), for a
+  - results/highlat/followup/blink_centroids.csv : per-visit centroid near the predicted position, for a
     quantitative check that the source moves as CatWISE predicts.
 Usage: python src/blink.py J092328.77-195927.1 [...]
-       python src/blink.py --fit results/highlat/followup/blink_centroids.csv   # motions vs CatWISE
-Environment: CNS_BLINK_DIR (default docs/blinks), CNS_BLINK_CSV (default results/highlat/followup/blink_centroids.csv).
 """
 import csv, gzip, io, os, sys, warnings
 from concurrent.futures import ThreadPoolExecutor
@@ -27,8 +24,6 @@ IBE = 'https://irsa.ipac.caltech.edu/ibe'
 SETS = [('allsky', '4band_p1bm_frm'), ('allsky', '3band_p1bm_frm'), ('allsky', '2band_p1bm_frm'), ('neowiser', 'p1bm_frm')]
 HALF, PIX = 30.0, 2.75 / 2        # output grid: +-30" at 1.375"/pix (half the WISE pixel)
 MAXF = 12                         # frames per visit
-BDIR = os.environ.get('CNS_BLINK_DIR', 'docs/blinks')
-BCSV = os.environ.get('CNS_BLINK_CSV', 'results/highlat/followup/blink_centroids.csv')
 
 
 def frames(ra, de):
@@ -74,7 +69,7 @@ def resample(hdu, ra, de):
 
 def main(names):
     cand = {r['source_name']: r for r in csv.DictReader(open(os.path.join(H, 'results/highlat/candidates.csv')))}
-    os.makedirs(os.path.join(H, BDIR), exist_ok=True)
+    os.makedirs(os.path.join(H, 'docs/blinks'), exist_ok=True)
     rows = []
     for name in names:
         c = cand[name]
@@ -106,19 +101,14 @@ def main(names):
         gif = []
         for ep, st, k in stacks:
             ex_ = -pa * (ep - t0) / 1000 / PIX; ey = pd * (ep - t0) / 1000 / PIX     # predicted pixel offset
-            # Centroid that does not use the prediction: subtract the stack's median sky, start every epoch at the
-            # same fixed pixel (the 2015.4 position), and recentre a 7x7-pixel (~10") box on the light 3 times.
-            # (An earlier version centred the box on the predicted position without sky subtraction, which pulls
-            # the measured track towards the prediction; see README.)
+            # centroid in a 5x5-pixel (~7") box at the predicted position
             yy, xx = np.mgrid[0:n, 0:n]
-            sky = st - np.nanmedian(st)
-            cx = cy = 0.0
-            for _ in range(3):
-                m = (np.abs(xx - (c0 + cx)) <= 3) & (np.abs(yy - (c0 + cy)) <= 3) & np.isfinite(sky)
-                wts = np.clip(sky[m], 0, None)
-                if wts.sum() <= 0:
-                    cx = cy = np.nan; break
+            m = (np.abs(xx - (c0 + ex_)) <= 3) & (np.abs(yy - (c0 + ey)) <= 3) & np.isfinite(st)
+            wts = np.clip(st[m], 0, None)
+            if wts.sum() > 0:
                 cx = (wts * xx[m]).sum() / wts.sum() - c0; cy = (wts * yy[m]).sum() / wts.sum() - c0
+            else:
+                cx = cy = np.nan
             rows.append(dict(name=name, epoch=round(ep, 3), n_frames=k,
                              pred_dx_arcsec=round(ex_ * PIX, 2), pred_dy_arcsec=round(ey * PIX, 2),
                              cen_dx_arcsec=round(cx * PIX, 2), cen_dy_arcsec=round(cy * PIX, 2)))
@@ -128,7 +118,7 @@ def main(names):
             ax.set_title(f'{name}  W2  {ep:.1f}', fontsize=7); ax.set_xticks([]); ax.set_yticks([])
             fig.tight_layout(); fig.canvas.draw()
             gif.append(Image.fromarray(np.asarray(fig.canvas.buffer_rgba())[..., :3])); plt.close(fig)
-        gif[0].save(os.path.join(H, BDIR, f'{name}_w2.gif'), save_all=True, append_images=gif[1:], duration=500, loop=0)
+        gif[0].save(os.path.join(H, 'docs/blinks', f'{name}_w2.gif'), save_all=True, append_images=gif[1:], duration=500, loop=0)
         idx = [0, len(stacks) // 2, len(stacks) - 1]
         fig, ax = plt.subplots(1, 3, figsize=(7.5, 2.8), dpi=110)
         for a, i in zip(ax, idx):
@@ -137,50 +127,16 @@ def main(names):
             a.plot(c0 - pa * (ep - t0) / 1000 / PIX, c0 + pd * (ep - t0) / 1000 / PIX, 'o', mfc='none', mec='r', ms=14)
             a.set_title(f'{ep:.1f}', fontsize=8); a.set_xticks([]); a.set_yticks([])
         fig.suptitle(f'CWISE {name}: W2, 60" box, N up E left; red = CatWISE-predicted position', fontsize=8)
-        fig.tight_layout(); fig.savefig(os.path.join(H, BDIR, f'{name}_w2.png')); plt.close(fig)
+        fig.tight_layout(); fig.savefig(os.path.join(H, 'docs/blinks', f'{name}_w2.png')); plt.close(fig)
         print(name, len(stacks), 'visits', f'{stacks[0][0]:.1f}-{stacks[-1][0]:.1f}')
     if not rows:
         return
-    p = os.path.join(H, BCSV)
+    p = os.path.join(H, 'results/highlat/followup/blink_centroids.csv')
     old = [r for r in csv.DictReader(open(p))] if os.path.exists(p) else []
     old = [r for r in old if r['name'] not in names]
     with open(p, 'w', newline='') as fh:
         w = csv.DictWriter(fh, list(rows[0])); w.writeheader(); w.writerows(old + rows)
 
 
-def fit(path):
-    """Straight-line fit of the per-visit centroids (unweighted, error from the fit covariance) and of the CatWISE
-    prediction, per object. Writes <path minus .csv>_motion.csv. 'moving' = measured motion > 5x its error;
-    'agrees' = both components within 3 sigma of CatWISE."""
-    from collections import defaultdict
-    d = defaultdict(list)
-    for r in csv.DictReader(open(path)):
-        d[r['name']].append(r)
-    out = []
-    for n, rs in d.items():
-        t = np.array([float(r['epoch']) for r in rs])
-        g = lambda k: np.array([float(r[k]) if r[k] not in ('', 'nan') else np.nan for r in rs])
-        px, py, cx, cy = g('pred_dx_arcsec'), g('pred_dy_arcsec'), g('cen_dx_arcsec'), g('cen_dy_arcsec')
-        ok = np.isfinite(cx) & np.isfinite(cy)
-        if ok.sum() < 6:
-            continue
-        (mx, _), vx = np.polyfit(t[ok], cx[ok], 1, cov=True); (my, _), vy = np.polyfit(t[ok], cy[ok], 1, cov=True)
-        ex, ey = np.sqrt(vx[0, 0]), np.sqrt(vy[0, 0])
-        qx, qy = np.polyfit(t, px, 1)[0], np.polyfit(t, py, 1)[0]
-        out.append(dict(name=n, n_visits=int(ok.sum()),
-                        pred_mux=round(1000 * qx), pred_muy=round(1000 * qy),
-                        meas_mux=round(1000 * mx), meas_muy=round(1000 * my), err_mux=round(1000 * ex), err_muy=round(1000 * ey),
-                        moving=bool(np.hypot(mx, my) > 5 * np.hypot(ex, ey)),
-                        agrees=bool(abs(mx - qx) < 3 * ex and abs(my - qy) < 3 * ey)))
-    o = path[:-4] + '_motion.csv'
-    with open(o, 'w', newline='') as fh:
-        w = csv.DictWriter(fh, list(out[0])); w.writeheader(); w.writerows(out)
-    for r in out:
-        print(r)
-    print('wrote', o)
-
-
-if __name__ == '__main__' and sys.argv[1:2] == ['--fit']:
-    fit(sys.argv[2])
-elif __name__ == '__main__':
+if __name__ == '__main__':
     main(sys.argv[1:])

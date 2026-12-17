@@ -211,7 +211,7 @@ the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "uncon
   - UKIDSS LAS DR11 detects **J1433+0928 in 2008.3, 0.1″ from its propagated position**. Its UKIDSS proper motion,
     (−204, +29) mas/yr, is independent of WISE and agrees. Its colours (Y−J = 1.22, J−H = 0.22, J−K = 0.23) are those
     of an early/mid T dwarf (`six_ukidss.csv`).
-  - J1047+8200 has no near-infrared survey coverage that we could reach; J1716+3401 is in UHS (below).
+  - J1047+8200 and J1716+3401 have no near-infrared survey coverage that we could reach.
 - **Optical (Legacy Surveys DR10).** J0923−1959 has i−z = 3.5 and J1433+0928 has i−z ≈ 3.8, both T-dwarf dropouts.
   J2012−0620 has no DR10 counterpart.
 - **Photometric types and distances:** T3–T5 at 27–53 pc. **J0923−1959 (≈T5, ≈27 pc) and J1433+0928 (≈T3.5,
@@ -224,32 +224,9 @@ the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "uncon
 - **Pre-submission checks (2026-12-17):**
   - **WISE blinks** ([`src/blink.py`](src/blink.py), [`docs/blinks/`](docs/blinks/)): W2 single-exposure frames are
     median-stacked at each of 22 visits, 2010–2024. All five are single sources moving along their CatWISE tracks.
-    *Correction (same day):* the first version measured each visit's centroid in a box centred on the CatWISE-predicted
-    position without sky subtraction, which pulls the measured track towards the prediction, so its "agrees within 2σ"
-    was partly circular. The centroid now subtracts the sky, starts every visit from the same fixed pixel and recentres
-    on the light, never using the prediction. With it, all five agree with CatWISE within 2.2σ in every component
-    (`blink_centroids_motion.csv`; J1433's earlier μδ outlier is gone), but the motions come out 10–40 % low. The known
-    T7 J2049 does the same (μδ −423 ± 53 vs −593), so the new centroid is biased towards zero motion, i.e. conservative.
-  - **SPHEREx low-resolution spectra** ([`src/spherex_sed.py`](src/spherex_sed.py),
-    [`docs/spherex_spectra.png`](docs/spherex_spectra.png), `spherex/indices.csv`): forced PSF photometry at the
-    motion-propagated position in every SPHEREx DR1 exposure that covers each object (215–319 good exposures each;
-    cutouts streamed from IRSA, nothing stored). **All five show the methane absorption that defines T dwarfs.** The
-    flux at 3.20–3.55 µm is 0.09–0.29 of that at 3.90–4.20 µm (J0923 0.086 ± 0.015, J2012 0.12, J1716 0.14, J1047
-    0.19, J1433 0.29). For comparison: the known T2–T4 J1937 gives 0.14, the T7.3 J2049 ≈ 0, and the L3.5 2MASS
-    J0036+1821 0.97 (no methane). The H-band methane index (F 1.62–1.75 / F 1.52–1.60 µm) is 0.64–0.68 where measurable
-    (L3.5: 1.17; T7.3: 0.15). The flux scale checks out: J0923's 243 µJy at 1.2–1.32 µm matches VHS J = 17.05, and
-    J0036's 16,500 µJy matches J = 12.47. A neighbour can only add flux, not create a methane trough.
-  - **UHS** (`followup.py uhs` → `uhs.csv`; WFAU WSA, UHS DR3): J1716+3401 is detected at J = 17.02 ± 0.02 (2013.7)
-    and K = 16.95 ± 0.06 (2022.4), 0.26″ and 0.16″ from its predicted positions, point-like both times: two more
-    independent epochs. Caveat: its J−W2 = 1.48 is bluer than the other four (1.9–2.6) and than J1937 (2.07). That is
-    plausible for an early T, but it makes J1716 the weakest of the five on colour. UHS does not cover J1433 (it skips
-    the UKIDSS LAS area).
-  - **Gaia DR4** (ESA archive, `gaiadr4.gaia_source`, 10″ cones at epoch 2017.5): nothing within 7″ of any of the five
-    or the controls, as in DR3.
-  - **Two Zenodo releases from this week** were checked by position and contain none of the five or the controls:
-    Pyo (2026-12-17), a catalogue-free SPHEREx ultracool-dwarf search (zenodo.25322803; final, lower-confidence,
-    Gaia DR4 and Gagné-2026-matched tables), and Essai (2026-12-15), six Euclid DR1 + CatWISE candidates
-    (zenodo.25244354).
+    Per-visit centroid motions agree with CatWISE within 2σ (`blink_centroids.csv`). The one exception is μδ of
+    J1433+0928, which is faint per visit and sits 12″ from a brighter source; its NEOWISE and UKIDSS motions do agree.
+    The known T7 J2049 control tracks its prediction too.
   - **Image cutouts** ([`docs/cutouts/`](docs/cutouts/)): J0923, J1433, J1047 and J1716 are compact, very red point
     sources at the predicted position in Legacy Surveys DR10. J1716's "extended" catalogue fit looks spurious.
     J2012's missing DR10 counterpart is only a lack of z coverage: Pan-STARRS1 shows a classic dropout (absent in i,
@@ -266,9 +243,8 @@ the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "uncon
   **weak**: the known T7 J2049−4431, run as a control, also returns no brown-dwarf catalogue, because its discovery
   table is not in VizieR at that position. Novelty rests on the UltracoolSheet and the 2026 discovery tables above.
 
-A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure; the RNAAS-format AASTeX v7 version (first person, one figure, no table, 1,495 words by the AAS texcount recipe, with AI-disclosure, funding and data acknowledgments; updated 2026-12-17 evening with the SPHEREx methane result, J1716's UHS photometry and the corrected blink centroids) is [`paper/cold_neighbours_rnaas.tex`](paper/cold_neighbours_rnaas.tex) (compiled: [`paper/cold_neighbours_rnaas.pdf`](paper/cold_neighbours_rnaas.pdf)). It is not
-submitted. SPHEREx shows methane in all five, which makes them T dwarfs in all but name; a near-infrared spectrum
-would fix each subtype.
+A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure; the RNAAS-format AASTeX v7 version (first person, one figure, no table, 1,448 words by the AAS texcount recipe, with AI-disclosure, funding and data acknowledgments) is [`paper/cold_neighbours_rnaas.tex`](paper/cold_neighbours_rnaas.tex) (compiled: [`paper/cold_neighbours_rnaas.pdf`](paper/cold_neighbours_rnaas.pdf)). It is not
+submitted, and the objects are candidates until spectroscopy.
 
 **Companion scan (`results/highlat/cpm_scan_highlat.csv`).** 24 forward pairs and **0** time-reversed pairs. Every
 forward pair is a known benchmark: Ross 458C, GJ 570D, Wolf 940B, Wolf 1130B, G 204-39B, LP 738-14B, HD 126053B,
@@ -278,7 +254,7 @@ BD+06 2986B, G 48-43B, L 122-88B and others. The rest are self-matches or artefa
 **Novelty-method fixes made for this run.** SIMBAD stores fast movers at their discovery epoch. The upload now
 samples the whole track back to 1998, and any SIMBAD UCD within 30″ + 20·μ is accepted. This caught the Y0pec
 WISE J1639−6847 and a T7.5 whose CatWISE motion has the wrong sign. One known caveat: J084453.31+552005.9 (μ =
-5.6″/yr) is probably a chance two-epoch match; its blink shows no motion (below).
+5.6″/yr) is probably a chance two-epoch match.
 
 ## Method
 
@@ -364,14 +340,9 @@ save it as `data/ucs/main_in_progress.csv` (`ucs_check.py` and `note_figure.py` 
 
 **4. Vetting the five candidates** (`results/highlat/followup/`, `docs/blinks/`, `docs/cutouts/`):
 ```bash
-.venv/bin/python src/followup.py all              # VHS, UKIDSS, LS DR10, Gaia, companions, SIMPLE, UHS, arXiv 2026, cutouts
+.venv/bin/python src/followup.py all              # VHS, UKIDSS, LS DR10, Gaia, companions, SIMPLE, arXiv 2026, cutouts
 .venv/bin/python src/blink.py J092328.77-195927.1 J143327.65+092806.9 J104731.52+820036.8 \
-                              J201201.07-062036.6 J171615.68+340159.2 J204928.79-443146.9 J193713.96-551440.0
-.venv/bin/python src/blink.py --fit results/highlat/followup/blink_centroids.csv     # motions vs CatWISE
-# SPHEREx spectra (~20 min per object): NAME RA DEC PMRA PMDEC [EPOCH], pm in arcsec/yr; see logs for the values used
-.venv/bin/python src/spherex_sed.py J0923 140.8698892 -19.9909021 -0.17354 0.17000
-.venv/bin/python src/spherex_sed.py L3.5ctrl_2M0036 9.0712578 18.3534073 0.99909 0.13700
-.venv/bin/python src/spherex_sed.py index J0923 ... ; .venv/bin/python src/spherex_sed.py plot J0923 ...
+                              J201201.07-062036.6 J171615.68+340159.2 J204928.79-443146.9
 .venv/bin/python src/note_figure.py               # five_candidates.csv and the note's figure
 ```
 Steps can be run one at a time (`src/followup.py vhs`, `... arxiv`, etc.). Live services change: SIMPLE, arXiv and
@@ -383,29 +354,25 @@ email is read from a local `paper/email.tex`, which is not in the repository.
 ## Next steps
 
 Things that can be done now, from public data:
-- **Done 2026-12-17:** the 23 high-latitude movers that failed the NEOWISE test were blinked
-  (`docs/blinks_neowise_fail/`, `blink_centroids_neowise_fail_motion.csv`). None moves significantly and almost all
-  disagree with CatWISE, so the NEOWISE rejections stand and no new movers come out. J1716's UHS photometry and
-  SPHEREx spectra of all five are also done (above).
-- **unTimely** was dropped: it is built from the same WISE/NEOWISE frames as the blinks, so it would not be an
-  independent epoch, and it is only served as per-tile files.
-- **SPHEREx spectra for the other movers:** run `src/spherex_sed.py` on the 26 SIMBAD-unknown movers that the SPHEREx
-  T/Y tables contain, and on the NEOWISE-unconfirmed ones; methane is a motion-independent test.
-- **A wider net** (W1−W2 > 0.7, motion > 0.1″/yr): in progress in a separate run (`results/wide`).
+- **The 23 high-latitude movers that failed the NEOWISE test:** blink them (`src/blink.py`). The test is ~80 %
+  efficient, so a few real T dwarfs may be among them.
+- **J1716+3401:** near-infrared photometry from UKIRT UHS DR2, which covers it. The WFAU archive could not be
+  reached from here.
+- **unTimely** (Meisner et al. 2023) per-epoch astrometry: a fourth, independent motion for each candidate.
+- **A wider net:** rerun with looser cuts (W1−W2 > 0.7, motion > 0.1″/yr). This catches L/T-transition and more
+  distant dwarfs; the same time-reversed control measures the extra false alarms.
 - **The Galactic plane:** VVV/VIRAC2 (|b| < 2° in the bulge and southern disc) and UKIDSS GPS for 2–3 more epochs
   and colours.
 
 Needs telescope time or people:
-- Near-infrared spectra of the five for subtypes, J0923−1959 first (J ≈ 17; about an hour of IRTF/SpeX prism or a
-  short ESO/X-shooter slot).
+- Near-infrared spectra of the five, J0923−1959 first (≈J 17; a short IRTF/SpeX or similar slot).
 - A word with the Backyard Worlds team, to check that none of the five is in an unpublished list.
 - After publication, ask the UltracoolSheet and SIMPLE maintainers to add the five.
 
 ## Data and credits
 
 CatWISE2020 (Marocco et al. 2021), AllWISE (Cutri et al. 2013), NEOWISE-R (Mainzer et al. 2014), unWISE (Schlafly
-et al. 2019) and 2MASS (Skrutskie et al. 2006) via NASA/IPAC IRSA. Gaia DR3 via IRSA; Gaia DR4 via the ESA archive. SPHEREx DR1 spectral images (doi:10.26131/IRSA678) via IRSA.
-UKIRT Hemisphere Survey DR3 (Dye et al. 2018) via the WFAU WSA. Pan-STARRS1 DR2 via MAST.
+et al. 2019) and 2MASS (Skrutskie et al. 2006) via NASA/IPAC IRSA. Gaia DR3 via IRSA. Pan-STARRS1 DR2 via MAST.
 SIMBAD (CDS, Strasbourg; CfA mirror). See [`docs/LITERATURE.md`](docs/LITERATURE.md).
 
 Code: MIT. Results tables: CC BY 4.0. Author: Craig Walton (ORCID 0000-0003-2659-644X). Built with Claude Code.

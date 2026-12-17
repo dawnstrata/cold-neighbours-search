@@ -282,41 +282,7 @@ def cutouts():
     print('wrote docs/cutouts/')
 
 
-def uhs():
-    """UKIRT Hemisphere Survey DR3 (WFAU WSA; 0<dec<60): J (and K where taken) for the candidates it covers, with
-    each detection's own epoch compared with the motion-propagated position. The WSA region form returns HTML."""
-    import re, html as H
-    url = 'http://wsa.roe.ac.uk:8080/wsa/WSASQL'
-    cols = 'sourceID,ra,dec,epoch,jAperMag3,jAperMag3Err,kAperMag3,kAperMag3Err,mergedClass'
-    rows = []
-    for n in FIVE + CTRL:
-        ra0, de0 = pos(n)
-        if not 0 < de0 < 60:
-            continue
-        p = dict(database='UHSDR3', programmeID=107, **{'from': 'source'}, formaction='region', ra=ra0, dec=de0, sys='J',
-                 radius=0.25, xSize='', ySize='', boxAlignment='RADec', emailAddress='', format='HTML', compress='NONE',
-                 rows=30, select=cols, where='', disp='', archive='WSA')
-        t = requests.get(url, params=p, timeout=600).text
-        cells = [H.unescape(re.sub('<[^>]*>', '', c)).strip() for c in re.findall(r'<td[^>]*>(.*?)</td>', t, re.S)]
-        nums = [c for c in cells if re.fullmatch(r'[+-]?[0-9.]+(E[+-]?[0-9]+)?', c)]
-        k = len(cols.split(',')) + 2                     # row number + columns + distance
-        found = False
-        for i in range(0, len(nums) - k + 1, k):
-            v = dict(zip(['row'] + cols.split(',') + ['dist_arcmin'], nums[i:i + k]))
-            ep = float(v['epoch']); pr, pd = pos(n, ep)
-            s_ = float(sep(float(v['ra']), float(v['dec']), pr, pd))
-            if s_ > 2:
-                continue
-            found = True
-            rows.append(dict(name=n, epoch=round(ep, 3), sep_pred_arcsec=round(s_, 2), J=fnum(v['jAperMag3']),
-                             eJ=fnum(v['jAperMag3Err'], 0), K=fnum(v['kAperMag3']), eK=fnum(v['kAperMag3Err'], 0),
-                             mergedClass=v['mergedClass'], note=''))
-        if not found:
-            rows.append(dict(name=n, note='no UHS DR3 detection within 2 arcsec of the predicted position'))
-    write('uhs.csv', rows)
-
-
-STEPS = dict(vhs=vhs, ukidss=ukidss, lsdr10=lsdr10, gaia=gaia, companions=companions, simple=simple, uhs=uhs, arxiv=arxiv, cutouts=cutouts)
+STEPS = dict(vhs=vhs, ukidss=ukidss, lsdr10=lsdr10, gaia=gaia, companions=companions, simple=simple, arxiv=arxiv, cutouts=cutouts)
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
