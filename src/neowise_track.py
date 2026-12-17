@@ -101,5 +101,22 @@ def one(r, kind):
         return o
 
 
+def validate():
+    """Efficiency check: 15 randomly chosen (seed 1) AllWISE-confirmed *known* UCDs as faint as the candidates
+    (W2 > 14.8, motion < 1"/yr) are run through the same test. Writes <RES>/neowise_known_validation.csv."""
+    import random
+    from concurrent.futures import ThreadPoolExecutor
+    rows = [r for r in csv.DictReader(open(os.path.join(RES, 'candidates.csv')))
+            if r['confirmed'] == 'True' and r['status'].startswith('known UCD') and float(r['w2mpro_pm']) > 14.8 and float(r['mu']) < 1.0]
+    random.seed(1); rows = random.sample(rows, min(15, len(rows)))
+    with ThreadPoolExecutor(5) as ex:
+        out = list(ex.map(lambda r: one(r, 'known'), rows))
+    v = [o['verdict'] for o in out]; print({k: v.count(k) for k in set(v)})
+    with open(os.path.join(RES, 'neowise_known_validation.csv'), 'w', newline='') as fh:
+        w = csv.DictWriter(fh, ['source_name', 'kind', 'w1w2', 'cw_pmra', 'cw_pmdec', 'n', 'span', 'nw_pmra', 'nw_pmdec',
+                                'e_pmra', 'e_pmdec', 'nw_mu_sig', 'diff_sig', 'verdict'], extrasaction='ignore')
+        w.writeheader(); w.writerows(out)
+
+
 if __name__ == '__main__':
-    main()
+    validate() if '--validate' in sys.argv else main()

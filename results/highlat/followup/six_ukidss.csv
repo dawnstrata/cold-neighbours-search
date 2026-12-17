@@ -1,2 +1,6 @@
-name,survey,sep,epoch,Y,J,H,K,cls
-J143327.65+092806.9,UKIDSS LAS DR11,0.1,2008.31,18.001959,16.77505,16.561697,16.552557,-1
+name,survey,note,sep,epoch,Y,J,H,K,cls,mura,mudec
+J092328.77-195927.1,UKIDSS LAS DR11,no sources within 20 arcsec,,,,,,,,,
+J143327.65+092806.9,UKIDSS LAS DR11,,0.03,2008.31,18.001959,16.77505,16.561697,16.552557,-1,-204.2439,28.686592
+J104731.52+820036.8,UKIDSS LAS DR11,no sources within 20 arcsec,,,,,,,,,
+J201201.07-062036.6,UKIDSS LAS DR11,no sources within 20 arcsec,,,,,,,,,
+J171615.68+340159.2,UKIDSS LAS DR11,no sources within 20 arcsec,,,,,,,,,

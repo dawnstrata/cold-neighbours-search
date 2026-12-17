@@ -195,7 +195,7 @@ SIMBAD, 27 discovery tables and the UltracoolSheet. **The 8 plane candidates are
 J0455+5140) resolve to stationary sources, so the plane list should be treated as probable blends. In crowded fields
 the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "unconfirmed", not "refuted".
 
-**Vetting the T-dwarf candidates (2026-12-17; `results/highlat/followup/`).** Five of the six survive.
+**Vetting the T-dwarf candidates (2026-12-17; `results/highlat/followup/`; code: `src/followup.py`, `src/blink.py`).** Five of the six survive.
 
 - **Recent discovery lists.**
   - The UltracoolSheet v2.0 lists none of the six.
@@ -206,7 +206,7 @@ the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "uncon
     five. They do contain 26 of our other high-latitude movers that SIMBAD lacks, which independently supports those
     movers as real T dwarfs. That search requires W1−W2 ≥ 1.5, and the five fall below it.
 - **Near-infrared.**
-  - VHS detects J0923−1959, J2012−0620 and J1937−5514 within 0.4″ of their motion-propagated positions
+  - VHS detects J0923−1959, J2012−0620 and J1937−5514 within 0.5″ of their motion-propagated positions
     (`six_vhs.csv`). The known T7 J2049−4431 was run as a check and gives J−W2 = 3.0.
   - UKIDSS LAS DR11 detects **J1433+0928 in 2008.3, 0.1″ from its propagated position**. Its UKIDSS proper motion,
     (−204, +29) mas/yr, is independent of WISE and agrees. Its colours (Y−J = 1.22, J−H = 0.22, J−K = 0.23) are those
@@ -303,23 +303,71 @@ WISE J1639−6847 and a T7.5 whose CatWISE motion has the wrong sign. One known 
 
 ## Reproduce
 
+Everything below uses public services (IRSA, ESO, NOIRLab Astro Data Lab, MAST, the CfA VizieR mirror, SIMBAD,
+Legacy Surveys, arXiv, SIMPLE). Tools: Python 3.11; LaTeX (pdflatex, bibtex) only to rebuild the note.
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python src/fetch.py --maxb 10        # ~2 h, ~60 MB
-.venv/bin/python src/known.py                  # needs data/simbad_ucd.csv (SIMBAD query in docs)
-.venv/bin/python src/candidates.py && .venv/bin/python src/novelty.py
-.venv/bin/python src/analyze.py && .venv/bin/python src/ps1_track.py && .venv/bin/python src/track_check.py
 ```
 
-The SIMBAD query that makes `data/simbad_ucd.csv`, run on the `basic` table:
-`SELECT main_id,ra,dec,pmra,pmdec,plx_value,sp_type,otype FROM basic WHERE (sp_type LIKE 'T%' OR sp_type LIKE 'Y%' OR sp_type LIKE 'L%' OR otype='BD*' OR otype='BD?') AND ra IS NOT NULL`.
-`src/tap.py` runs it with retries.
+**1. Stream CatWISE**, storing only the rows that pass the loose cuts. The 184 plane tiles (59 MB) are committed in
+`data/tiles/`; the high-latitude tiles are not, and `--all` fetches them (already-fetched tiles are skipped).
+```bash
+.venv/bin/python src/fetch.py --all              # whole sky; --maxb 10 for the plane only (~2 h)
+```
+
+**2. Known dwarfs** for blind recovery: `data/simbad_ucd.csv` comes from the SIMBAD query below (`src/tap.py` runs it
+with retries), then
+```bash
+.venv/bin/python src/known.py
+```
+`SELECT main_id,ra,dec,pmra,pmdec,plx_value,sp_type,otype FROM basic WHERE (sp_type LIKE 'T%' OR sp_type LIKE 'Y%' OR sp_type LIKE 'L%' OR otype='BD*' OR otype='BD?') AND ra IS NOT NULL`
+
+**3. Two-epoch search, novelty and checks.** Plane: the defaults. High latitude: set the environment first.
+```bash
+export CNS_MINB=10 CNS_MAXB=91 CNS_RES=results/highlat   # omit for the plane (results/)
+.venv/bin/python src/candidates.py && .venv/bin/python src/novelty.py
+.venv/bin/python src/analyze.py && .venv/bin/python src/ps1_track.py && .venv/bin/python src/track_check.py
+.venv/bin/python src/bd_lists.py                  # 27 VizieR brown-dwarf / high-PM tables
+.venv/bin/python src/ucs_check.py                 # needs the UltracoolSheet, see below
+.venv/bin/python src/neowise_track.py             # third epoch (NEOWISE-R single exposures)
+.venv/bin/python src/neowise_track.py --validate  # same test on 15 known faint T/Y dwarfs
+.venv/bin/python src/cpm_scan.py $CNS_RES/candidates_all.csv highlat   # Gaia co-moving companions (tag: plane/highlat)
+```
+The UltracoolSheet (Best et al., v2.0) is not redistributed here: download
+`UltracoolSheet - Main - In Progress.csv` from [Zenodo record 15802304](https://doi.org/10.5281/zenodo.15802304) and
+save it as `data/ucs/main_in_progress.csv` (`ucs_check.py` and `note_figure.py` read it).
+
+**4. Vetting the five candidates** (`results/highlat/followup/`, `docs/blinks/`, `docs/cutouts/`):
+```bash
+.venv/bin/python src/followup.py all              # VHS, UKIDSS, LS DR10, Gaia, companions, SIMPLE, arXiv 2026, cutouts
+.venv/bin/python src/blink.py J092328.77-195927.1 J143327.65+092806.9 J104731.52+820036.8 \
+                              J201201.07-062036.6 J171615.68+340159.2 J204928.79-443146.9
+.venv/bin/python src/note_figure.py               # five_candidates.csv and the note's figure
+```
+Steps can be run one at a time (`src/followup.py vhs`, `... arxiv`, etc.). Live services change: SIMPLE, arXiv and
+the survey archives are re-queried each time, so counts can grow.
+
+**5. The Research Note** (`paper/`): `pdflatex`, `bibtex`, `pdflatex` ×2 on `cold_neighbours_rnaas.tex`. The author
+email is read from a local `paper/email.tex`, which is not in the repository.
 
 ## Next steps
 
-- Near-IR spectra of the five T-dwarf candidates, J0923−1959 first; near-IR photometry for J1047+8200 and J1716+3401.
-- Image the candidates at the unWISE time-resolved epochs (WiseView-style blinks).
-- Use VVV/VIRAC2 (|b| < 2° in the bulge and southern disc) and UKIDSS GPS for 2–3 more epochs and colours.
+Things that can be done now, from public data:
+- **The 23 high-latitude movers that failed the NEOWISE test:** blink them (`src/blink.py`). The test is ~80 %
+  efficient, so a few real T dwarfs may be among them.
+- **J1716+3401:** near-infrared photometry from UKIRT UHS DR2, which covers it. The WFAU archive could not be
+  reached from here.
+- **unTimely** (Meisner et al. 2023) per-epoch astrometry: a fourth, independent motion for each candidate.
+- **A wider net:** rerun with looser cuts (W1−W2 > 0.7, motion > 0.1″/yr). This catches L/T-transition and more
+  distant dwarfs; the same time-reversed control measures the extra false alarms.
+- **The Galactic plane:** VVV/VIRAC2 (|b| < 2° in the bulge and southern disc) and UKIDSS GPS for 2–3 more epochs
+  and colours.
+
+Needs telescope time or people:
+- Near-infrared spectra of the five, J0923−1959 first (≈J 17; a short IRTF/SpeX or similar slot).
+- A word with the Backyard Worlds team, to check that none of the five is in an unpublished list.
+- After publication, ask the UltracoolSheet and SIMPLE maintainers to add the five.
 
 ## Data and credits
 

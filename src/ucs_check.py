@@ -1,7 +1,7 @@
 """Novelty check against the UltracoolSheet (Best, Dupuy, Liu et al.; v2.0, Zenodo record 15802304).
 
 The UltracoolSheet lists ~4,000 ultracool dwarfs, including discoveries that SIMBAD and the VizieR tables in
-bd_lists.py miss (e.g. Tinney et al. 2018). Download 'UltracoolSheet - Main - In Progress.csv' into data/ucs/.
+bd_lists.py miss (e.g. Tinney et al. 2018). Download 'UltracoolSheet - Main - In Progress.csv' and save it as data/ucs/main_in_progress.csv.
 
 Each mover with status 'not in SIMBAD' is matched to UCS entries within 20" of either its CatWISE position or its
 back-propagated J2000 position (UCS positions are J2000 positions at varied epochs).
