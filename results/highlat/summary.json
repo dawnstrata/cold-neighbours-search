@@ -1,0 +1,23 @@
+{
+ "b_range": [
+  10.0,
+  91.0
+ ],
+ "tiles_done": 768,
+ "area_deg2": 34089.0,
+ "band_area_deg2": 34089.0,
+ "n_quality": 9193,
+ "n_confirmed": 378,
+ "n_control": 14,
+ "n_new": 65,
+ "n_new_control": 13,
+ "known_TY_in_footprint": 837,
+ "known_recovery_by_stage": {
+  "confirmed": 198,
+  "failed cuts": 530,
+  "no CatWISE match": 73,
+  "passed cuts, no AllWISE confirmation": 36
+ },
+ "known_target_population": 220,
+ "known_target_confirmed": 167
+}

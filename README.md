@@ -8,7 +8,7 @@ measure blind recovery. Null and negative results are reported as results.
 
 ![summary](results/summary.png)
 
-**Status as of 2026-12-16 (one night, first full pass of the plane).** Machine-readable totals are in
+**Status as of 2026-12-17.** First full pass of the plane, plus the whole sky at |b| > 10° (see *Away from the plane*: one strong Y-dwarf-like candidate, CWISE J204928.79−443146.9). Machine-readable totals are in
 [`results/summary.json`](results/summary.json).
 
 - **Area:** the whole band |b| < 10°, **7,160 deg²**, streamed as 184 HEALPix tiles (nside 8; 9,900 deg² including the parts of edge tiles outside the band). 301,297 CatWISE rows passed
@@ -63,16 +63,15 @@ back-propagated position. Many Backyard Worlds and CatWISE discoveries are not y
 candidate up, check the published discovery lists (e.g. Meisner et al. 2020; Kirkpatrick et al. 2021, 2024;
 Backyard Worlds papers) and the UltracoolSheet.
 
-**Literature cross-check across all of VizieR (`src/vizier_any.py`, `results/vizier_any.csv`).** For each candidate,
-every VizieR catalogue with a source within 5″ was listed, at both the CatWISE and the J2000 position.
-- **No brown-dwarf, Backyard Worlds or ultracool catalogue lists any of the 6 candidates where the query worked.**
-  For the other 4 (J0455+5140, J0646+0055, J0334+5835, J0152+5509) the all-catalogue query timed out twice.
-- The 110–152 catalogues per position are generic surveys plus K/M-dwarf and high-proper-motion lists. They come
-  from unrelated field stars within 5″, which is normal in the plane.
-- Checking Gaia DR3 directly (`r` ≤ 14″) supports this. No candidate has a Gaia source within 2″ moving like it, and
-  no nearby (ϖ > 5 mas) Gaia star sits within 13″ of any of them.
-- **One loose end:** VizieR lists the Gaia Catalogue of Nearby Stars and Kervella et al. 2022 within 5″ of
-  J073659.44−194732.5. Nothing in Gaia DR3 at that position explains this, so it should be checked by hand.
+**Literature cross-check (`src/vizier_any.py`, `src/bd_lists.py`).** An earlier version of this section was wrong,
+and is withdrawn. The VizieR ASU output prints a header for every catalogue it examines, including empty ones, and
+the first parser counted those headers as matches. Both scripts now count a catalogue only if it returns data rows.
+- `src/bd_lists.py` cone-searches 27 brown-dwarf and high-proper-motion discovery tables, among them Backyard Worlds,
+  CatWISE, the DES L/T lists and the 2025 *A&A* 695, A195 list of new high-proper-motion objects. It searches at the
+  CatWISE position and at the J2000 position. **None of the 8 plane candidates is in any of them.**
+- The corrected all-VizieR search finds only generic surveys (VPHAS+, TIC, Gaia RGB tables) near the 6 candidates
+  where the query worked. For the other 4 it timed out again.
+- The "GCNS/Kervella near J073659" loose end was a parser artefact.
 
 ## Wide companions: Gaia co-moving primaries for every mover (`src/cpm_scan.py`)
 
@@ -98,6 +97,63 @@ The tightest forward pairs are both known, and were recovered blind:
 The rest are as loose as the control (Δμ ≥ 59 mas/yr). One case, J171512.20−263422.3, lies 163″ from 36 Oph
 (G = 4.8). It is most likely a WISE artefact of that bright star, and artefacts move with their star. **No new
 co-moving pair.**
+
+## Away from the plane: the same search over |b| > 10° (`results/highlat/`)
+
+The whole method was run unchanged on the rest of the sky (`CNS_MINB=10 CNS_MAXB=91 CNS_RES=results/highlat`). That
+is 768 tiles and 34,089 deg². The census of nearby brown dwarfs is far more complete there, so the run mainly tests
+the method. It is also a chance to find what earlier searches missed.
+
+| | plane (\|b\| < 10°) | high latitude (\|b\| > 10°) |
+|---|---|---|
+| area (deg²) | 7,160 | 34,089 |
+| quality-cut movers | 71,470 | 9,193 |
+| AllWISE-confirmed (forward) | 30 | **378** |
+| time-reversed control | 3 | **14** |
+| blind recovery of targeted known T/Y dwarfs | 12/16 (75 %) | **167/220 (76 %)** |
+| confirmed movers that are known UCDs | 20 | 307 |
+| not in SIMBAD | 8 | 65 (control: 13) |
+| ... and not in 27 BD/high-PM discovery tables | 8 | **31** |
+
+Of the 65 confirmed movers not in SIMBAD, **34 are already published**. Most are in the 2025 *A&A* 695, A195 list of
+new high-proper-motion objects, Backyard Worlds (*AJ* 168, 211) or the DES L/T lists. SIMBAD alone badly
+overstates novelty at high latitude. The 31 left are mostly W1−W2 = 1.0–1.6 (early/mid T or late L, if real), at
+the rate the control predicts for chance confirmations.
+
+**One exception stands out: CWISE J204928.79−443146.9.**
+
+| | value |
+|---|---|
+| position (CatWISE, epoch 2015.9) | 312.36991, −44.52963 (l = 356.1°, b = −39.2°) |
+| W2 | 15.33 ± 0.03 |
+| W1−W2 | **3.42** (CatWISE; W1 S/N 4.6) and **> 3.3** (AllWISE, W1 an upper limit) |
+| motion | 0.71″/yr (μα* = +396, μδ = −593 mas/yr; σ ≈ 50 mas/yr), χ² of fit ≈ 0.7 / 0.05 |
+| AllWISE 2010 counterpart | J204928.59−443143.9, **0.15″** from the back-propagated position (tolerance 1.26″) |
+| colour-predicted distance | ~17 pc (the relation is extrapolated at this colour, so treat as ~10–25 pc); v_tan ≈ 60 km/s |
+| 2MASS, Gaia DR3, Pan-STARRS on the track | nothing, as expected for a Y/late-T dwarf |
+| SIMBAD, 27 BD/high-PM tables, web search | nothing found |
+
+W1−W2 ≥ 3 is the colour of Y dwarfs and the very latest T dwarfs (≲ 450 K). The time-reversed control never gets
+above W1−W2 = 2.2 at high latitude, and its two reddest hits are in Taurus and Perseus, i.e. young stellar
+objects. This is the most promising object in the whole search. It is still a **candidate**: it needs the unWISE
+time-series blink, deep J/H imaging (a Y dwarf at 17 pc would be J ≈ 21–22, below VHS) and a Spitzer/JWST-class
+parallax. Not checked yet: the VHS/DES/Legacy Survey images (the VizieR mirror queries returned nothing for those
+tables, including at control positions, so that check failed rather than came back empty).
+
+Other red, uncatalogued movers (W1−W2 > 1.8): J021322.97+383204.1 (2.23, but Pan-STARRS has an object on its
+*time-reversed* track: suspicious) and J162606.52−231126.9 (1.90, in ρ Oph, so probably a YSO). Full list:
+`results/highlat/candidates.csv` (status `not in SIMBAD`) joined with `bd_lists.csv`, `ps1_track.csv` and
+`track_check.csv`.
+
+**Companion scan (`results/highlat/cpm_scan_highlat.csv`).** 24 forward pairs and **0** time-reversed pairs. Every
+forward pair is a known benchmark: Ross 458C, GJ 570D, Wolf 940B, Wolf 1130B, G 204-39B, LP 738-14B, HD 126053B,
+BD+06 2986B, G 48-43B, L 122-88B and others. The rest are self-matches or artefacts around 40 Eri and Groombridge
+1830. **12 known brown-dwarf companions were recovered blind; no new pair.**
+
+**Novelty-method fixes made for this run.** SIMBAD stores fast movers at their discovery epoch. The upload now
+samples the whole track back to 1998, and any SIMBAD UCD within 30″ + 20·μ is accepted. This caught the Y0pec
+WISE J1639−6847 and a T7.5 whose CatWISE motion has the wrong sign. One known caveat: J084453.31+552005.9 (μ =
+5.6″/yr) is probably a chance two-epoch match.
 
 ## Method
 
@@ -159,9 +215,9 @@ The SIMBAD query that makes `data/simbad_ucd.csv`, run on the `basic` table:
 
 ## Next steps
 
-- Check the candidates against the Backyard Worlds discovery lists and the UltracoolSheet.
+- **Follow up CWISE J204928.79−443146.9**: unWISE blink, deep near-IR imaging, parallax.
+- Check the remaining 31 high-latitude movers against the UltracoolSheet.
 - Image the candidates at the unWISE time-resolved epochs (WiseView-style blinks).
-- Extend to |b| > 10° as a control on method performance where the census is nearly complete.
 - Use VVV/VIRAC2 (|b| < 2° in the bulge and southern disc) and UKIDSS GPS for 2–3 more epochs and colours.
 
 ## Data and credits

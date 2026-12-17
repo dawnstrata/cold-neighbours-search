@@ -30,12 +30,20 @@ def catalogs(ra, dec, r):
         time.sleep(20 * (k + 1))
     else:
         return None
-    out = []
-    for blk in t.split('#RESOURCE=')[1:]:
-        name = re.search(r'#Name: (\S+)', blk); title = re.search(r'#Title: (.*)', blk)
-        if name:
-            out.append((name.group(1), title.group(1).strip() if title else ''))
-    return out
+    # VizieR prints a #Name/#Title header for every catalogue examined, matched or not: keep only tables with rows
+    out, name, title, data = {}, None, '', False
+    for line in t.splitlines():
+        if line.startswith('#Name:'):
+            name, data = line.split()[1], False
+        elif line.startswith('#Title:'):
+            title = line[7:].strip()
+        elif line.startswith('#') or not line.strip():
+            continue
+        elif line.startswith('--'):
+            data = True
+        elif data and name:
+            out.setdefault(name.rsplit('/', 1)[0] if name.count('/') > 2 else name, title)
+    return list(out.items())
 
 
 def main(path, r):
