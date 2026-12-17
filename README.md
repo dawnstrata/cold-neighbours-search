@@ -166,15 +166,15 @@ The control never passes, so this test is a clean discriminator. The 8 high-lati
 | CatWISE source | W2 | W1−W2 (CatWISE / AllWISE) | μ (″/yr) | d_phot (pc) | PS1 on track | note |
 |---|---|---|---|---|---|---|
 | **J204928.79−443146.9** | 15.33 | **3.42 / > 3.3** | 0.71 | ~17 | — | Y-dwarf colours, see above |
-| J092328.77−195927.1 | 14.80 | 1.38 / 1.39 | 0.24 | 31 | z 20.9, y 19.3 | z−y ≈ 1.6: T-like |
-| J143327.65+092806.9 | 14.84 | 1.11 / 1.14 | 0.22 | 37 | z 21.0, y 19.4 | z−y ≈ 1.6: T-like |
+| J092328.77−195927.1 | 14.80 | 1.38 / 1.39 | 0.24 | 31 | z 20.9, y 19.3 | z−y ≈ 1.6; Legacy Surveys: z-only point source (z_AB 20.1, no g/r): **T-dwarf dropout** |
+| J143327.65+092806.9 | 14.84 | 1.11 / 1.14 | 0.22 | 37 | z 21.0, y 19.4 | z−y ≈ 1.6; Legacy Surveys: z-only point source (z_AB 20.1, no g/r): **T-dwarf dropout** |
 | J201201.07−062036.6 | 15.23 | 1.37 / 1.66 | 0.29 | 38 | y 20.1 only | |
 | J193713.96−551440.0 | 15.03 | 1.14 / 1.13 | 0.22 | 39 | south of PS1 | |
-| J104731.52+820036.8 | 15.44 | 1.26 / 1.12 | 0.23 | 44 | z 21.0 | |
-| J171615.68+340159.2 | 15.54 | 1.09 / 1.09 | 0.27 | 51 | z 21.6, y 19.6 | |
+| J104731.52+820036.8 | 15.44 | 1.26 / 1.12 | 0.23 | 44 | z 21.0 | Legacy Surveys: z-only point source (z_AB 20.6, no g/r): **T-dwarf dropout** |
+| J171615.68+340159.2 | 15.54 | 1.09 / 1.09 | 0.27 | 51 | z 21.6, y 19.6 | Legacy Surveys: z-only (z_AB 20.5), but fitted as extended |
 | J234430.82−173143.8 | 14.81 | 1.20 / 1.27 | 0.20 | 34 | grizy all detected | **doubtful**: a Gaia star (G = 19.6, ϖ = 0.6 mas, μ = 9 mas/yr) sits 1″ away; probably a blend |
 
-So the high-latitude search ends with **one strong Y-dwarf candidate and six plausible new T dwarfs at 30–50 pc**,
+So the high-latitude search ends with **one strong Y-dwarf candidate and six plausible new T dwarfs at 30–50 pc** (three of them optical dropouts in Legacy Surveys DR9 at exactly the WISE position),
 each confirmed at three independent epochs (AllWISE 2010, CatWISE 2015.9, NEOWISE 2014–2024) and absent from
 SIMBAD and 27 discovery tables. **The 8 plane candidates are not confirmed by NEOWISE.** The fast ones (J2046+3013,
 J0455+5140) resolve to stationary sources, so the plane list should be treated as probable blends. In crowded fields
