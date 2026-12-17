@@ -221,12 +221,29 @@ the 6″ WISE PSF makes single-exposure astrometry unreliable, so this is "uncon
 - **SIMPLE archive** (3,632 sources, April 2026; full SQLite database queried locally): it recovers both known T dwarfs
   used as controls (J2049−4431 at 3″, WISEPC J092906.77+040957.9 at 11″) and none of the five (`simple_check.csv`).
 - **Literature:** a web search finds nothing for any of the five.
+- **Pre-submission checks (2026-12-17):**
+  - **WISE blinks** ([`src/blink.py`](src/blink.py), [`docs/blinks/`](docs/blinks/)): W2 single-exposure frames are
+    median-stacked at each of 22 visits, 2010–2024. All five are single sources moving along their CatWISE tracks.
+    Per-visit centroid motions agree with CatWISE within 2σ (`blink_centroids.csv`). The one exception is μδ of
+    J1433+0928, which is faint per visit and sits 12″ from a brighter source; its NEOWISE and UKIDSS motions do agree.
+    The known T7 J2049 control tracks its prediction too.
+  - **Image cutouts** ([`docs/cutouts/`](docs/cutouts/)): J0923, J1433, J1047 and J1716 are compact, very red point
+    sources at the predicted position in Legacy Surveys DR10. J1716's "extended" catalogue fit looks spurious.
+    J2012's missing DR10 counterpart is only a lack of z coverage: Pan-STARRS1 shows a classic dropout (absent in i,
+    faint in z, detected in y). A G = 20.6 star 7″ away probably explains its extended VHS profile and red J−Ks.
+  - **Gaia and parallax** (`gaia_parallax_check.csv`): no Gaia DR3 source within 7″ of any candidate, as expected for
+    T dwarfs. CatWISE parallaxes (σ ≈ 60–90 mas) are consistent with, but do not constrain, the expected 19–37 mas.
+  - **Recent literature** (`arxiv_2026_sweep.csv`): I parsed coordinates from the arXiv source files of 13
+    brown-dwarf papers posted April–December 2026: Backyard Worlds ×3, SPHEREx ×2, Euclid DR1 ×4, LSST/Rubin ×2,
+    SMDET-1 and a JWST pair. None contains any of the five. The positive controls are recovered (J1937 in Backyard
+    Worlds 2026; J2049 and J1937 in the SPHEREx library). A 14th paper (CatWISE-2MASS-Gaia) requires a Gaia parallax
+    and so cannot contain them.
 - **All-VizieR cone search:** J0923−1959 returns only generic surveys. For the other four it could not be completed: the CfA mirror timed out
   for more than an hour. This check is
   **weak**: the known T7 J2049−4431, run as a control, also returns no brown-dwarf catalogue, because its discovery
   table is not in VizieR at that position. Novelty rests on the UltracoolSheet and the 2026 discovery tables above.
 
-A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure; the RNAAS-format AASTeX v7 version (one figure, no table, ~830 words) is [`paper/cold_neighbours_rnaas.tex`](paper/cold_neighbours_rnaas.tex) (compiled: [`paper/cold_neighbours_rnaas.pdf`](paper/cold_neighbours_rnaas.pdf)). It is not
+A draft Research Note on the five is in [`docs/discovery_note_draft.md`](docs/discovery_note_draft.md), with its figure; the RNAAS-format AASTeX v7 version (first person, one figure, no table, 1,320 words by the AAS texcount recipe) is [`paper/cold_neighbours_rnaas.tex`](paper/cold_neighbours_rnaas.tex) (compiled: [`paper/cold_neighbours_rnaas.pdf`](paper/cold_neighbours_rnaas.pdf)). It is not
 submitted, and the objects are candidates until spectroscopy.
 
 **Companion scan (`results/highlat/cpm_scan_highlat.csv`).** 24 forward pairs and **0** time-reversed pairs. Every
