@@ -35,7 +35,8 @@ control hits**. Blind recovery of known T/Y dwarfs in the targeted population is
 **Novelty.** We checked, in turn:
 1. SIMBAD, at positions sampled along the whole track back to 1998.
 2. 27 VizieR brown-dwarf and high-proper-motion discovery tables.
-3. The UltracoolSheet (Best et al., v2.0, July 2025).
+3. The UltracoolSheet (Best et al., v2.0, July 2025), and the SIMPLE archive database (3,632 sources, April 2026), which
+   recovers both known T dwarfs used as controls.
 4. The 3,086 motion-confirmed L/T discoveries of Backyard Worlds (Schneider et al. 2026; their machine-readable
    table).
 5. The 978 T/Y dwarfs tabulated in the SPHEREx search of Cepeda-Arroita & Rebolo (2026).
@@ -90,6 +91,7 @@ Tangential velocities are 30–67 km/s, typical of the thin disc.
 As of 2026-12-17, none of the five is in:
 - SIMBAD;
 - the UltracoolSheet v2.0;
+- the SIMPLE brown-dwarf archive;
 - 27 brown-dwarf or high-proper-motion VizieR tables;
 - the Backyard Worlds 2026 discovery table (3,086 objects);
 - the SPHEREx T/Y tables of Cepeda-Arroita & Rebolo (2026).
