@@ -130,6 +130,7 @@ the rate the control predicts for chance confirmations.
 | motion | 0.71″/yr (μα* = +396, μδ = −593 mas/yr; σ ≈ 50 mas/yr), χ² of fit ≈ 0.7 / 0.05 |
 | AllWISE 2010 counterpart | J204928.59−443143.9, **0.15″** from the back-propagated position (tolerance 1.26″) |
 | colour-predicted distance | ~17 pc (the relation is extrapolated at this colour, so treat as ~10–25 pc); v_tan ≈ 60 km/s |
+| NEOWISE single exposures (independent check) | 20 detections (W2 S/N ≥ 3), 2014.8–2023.8, extending 5 yr past the CatWISE baseline: μα* = **+0.48 ± 0.09**, μδ = **−0.57 ± 0.09** ″/yr, agreeing with CatWISE and > 7σ from zero (`followup/`) |
 | 2MASS, Gaia DR3, Pan-STARRS on the track | nothing, as expected for a Y/late-T dwarf |
 | SIMBAD, 27 BD/high-PM tables, web search | nothing found |
 
