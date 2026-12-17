@@ -34,7 +34,9 @@ measure blind recovery. Null and negative results are reported as results.
   - **Four "hypervelocity" movers within 1.3° of Cassiopeia A:** the supernova remnant's infrared light echoes,
     rediscovered blind as a swarm of hundreds of apparent movers.
 
-## Candidates (two-epoch confirmed, not in SIMBAD)
+## Plane candidates (two-epoch confirmed, not in SIMBAD)
+
+> **Update 2026-12-17:** none of these 8 is confirmed by the NEOWISE single-exposure test (see *Away from the plane*). Treat them as probable blends unless deeper imaging says otherwise.
 
 Ranked by photometric distance, which uses W2 and W1−W2 fitted to SIMBAD L5–Y dwarfs with parallaxes (scatter
 ≈ 0.6–0.8 mag). "PS1 track" means Pan-STARRS1 has an object on the predicted 2010–2014 track. For slow movers that
